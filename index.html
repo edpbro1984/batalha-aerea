@@ -15,7 +15,9 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#070b14;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #cv{display:block;background:#0e1a2b}
-#bar{position:fixed;top:6px;right:6px;display:flex;gap:6px;z-index:20;opacity:.4;transition:opacity .2s}
+#bar{position:fixed;top:6px;right:6px;display:flex;gap:6px;z-index:20;opacity:.85;transition:opacity .2s}
+#cTest{background:#7a3cff!important;border-color:#c9a8ff!important}
+#tst{max-height:70vh;overflow:auto}
 #bar:hover,#bar:focus-within{opacity:1}
 #bar button{width:40px;height:40px;border-radius:11px;border:1px solid #ffffff30;background:#0d1a30cc;color:#fff;font-size:18px;cursor:pointer}
 #status{position:fixed;left:8px;bottom:6px;font-size:11px;opacity:.55;z-index:20;pointer-events:none;max-width:70vw}
@@ -58,7 +60,7 @@ a.btn{text-decoration:none;text-align:center;display:block}
     <label>Chave API do Euler Stream (opcional)</label>
     <input type="password" id="sK" placeholder="cole a chave aqui" autocomplete="off">
     <div class="chk"><input type="checkbox" id="sSim" checked><label for="sSim" style="margin:0">Pilotos simulados (deixa o céu vivo quando a live está parada)</label></div>
-    <div class="row"><button class="btn pri" id="sGo">▶ Decolar</button></div>
+    <div class="row"><button class="btn pri" id="sGo">▶ Decolar</button><button class="btn blu" id="sTest">🧪 Área de teste</button></div>
     <ul class="gl">
       <li>❤️ Curtidas = XP → seu avião evolui até o nível 10</li>
       <li>🌹 Rosa / GG = reabastece e conserta</li>
@@ -107,6 +109,8 @@ a.btn{text-decoration:none;text-align:center;display:block}
     <button class="btn" data-t="g:Finger Heart:5">🫰 Drones (5)</button><button class="btn" data-t="g:Perfume:20">🧴 Perfume</button>
     <button class="btn" data-t="g:Pimenta:10">🌶️ Pimenta</button><button class="btn" data-t="g:Doughnut:30">🍩 Rosquinha (30)</button>
     <button class="btn" data-t="g:Corgi:299">💣 Bombardeiro</button><button class="btn" data-t="g:Money Gun:500">☢️ Míssil supremo</button>
+    <button class="btn" data-t="like100">❤️ 100 curtidas (1 jogador)</button><button class="btn" data-t="like250">❤️ 250 curtidas (time)</button>
+    <button class="btn blu" data-t="up1">⬆️ +1 nível</button><button class="btn blu" data-t="lv5">🛫 Nível 5 (decolar)</button>
     <button class="btn blu" data-t="combo">🔥 Combo Rosa x15</button><button class="btn blu" data-t="max">⭐ Nível 10</button>
     <button class="btn blu" data-t="down">💥 Derrubar avião</button><button class="btn blu" data-t="ko">🏚️ Destruir base</button>
     <button class="btn" data-t="close">Fechar</button>
@@ -1536,6 +1540,7 @@ function goFull(){try{const e=document.documentElement;if(!document.fullscreenEl
 ['pointerdown','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,()=>{SFX.unlock();},{passive:true}));
 $('sGo').onclick=()=>{SFX.unlock();$('oU').value=$('sU').value;$('oK').value=$('sK').value;$('oSim').checked=$('sSim').checked;saveCfg();$('setup').hidden=true;goFull();keepAwake();
   if(CFG.u&&CFG.k)connect(CFG.u,CFG.k);else setStatus('Offline · use 🧪 para testar');bigText('RODADA '+G.round+' — DECOLAR!','#fff','Comente 1 ou 2 para entrar');SFX.crowd(.5);};
+$('sTest').onclick=()=>{$('sSim').checked=false;$('sU').value='';$('sK').value='';$('sGo').onclick();$('tst').hidden=false;$('cfg').hidden=true;};
 $('cCfg').onclick=()=>{$('cfg').hidden=!$('cfg').hidden;$('tst').hidden=true;};
 $('cTest').onclick=()=>{$('tst').hidden=!$('tst').hidden;$('cfg').hidden=true;};
 $('cFull').onclick=()=>goFull();
@@ -1555,6 +1560,9 @@ function test(k){const fid=()=>'t'+(++tN%80);
   else if(k==='c10'){for(let i=0;i<10;i++)ev('chat',{user:usr(fid()),comment:String(ri(1,2))});}
   else if(k==='like')ev('like',{user:usr(anyT()),likeCount:67});
   else if(k.startsWith('g:')){const [,n,c]=k.split(':');ev('gift',{user:usr(anyT()),giftName:n,diamondCount:+c,repeatCount:1,repeatEnd:true,giftType:0});}
+  else if(k==='like100'){const id=anyT();for(let i=0;i<5;i++)ev('like',{user:usr(id),likeCount:20});}
+  else if(k==='like250'){for(let i=0;i<13;i++)ev('like',{user:usr(anyT()),likeCount:20});}
+  else if(k==='up1'||k==='lv5'){let vs=Object.values(VIEW).filter(v=>v.lvl<10&&!v.sim&&(k==='up1'||v.lvl<5));if(!vs.length){ev('chat',{user:usr(fid()),comment:String(ri(1,2))});vs=Object.values(VIEW).filter(v=>v.lvl<(k==='lv5'?5:10)&&!v.sim);}const v=vs[0];if(v){if(k==='up1')levelUp(v);else while(v.lvl<5)levelUp(v);}}
   else if(k==='combo'){const id=anyT();let i=0;const iv=setInterval(()=>{i++;ev('gift',{user:usr(id),giftName:'Rose',diamondCount:1,repeatCount:i,repeatEnd:i>=15,giftType:1});if(i>=15)clearInterval(iv);},120);}
   else if(k==='max'){let vs=Object.values(VIEW).filter(v=>v.lvl<10&&!v.sim);if(!vs.length){ev('chat',{user:usr(fid()),comment:String(ri(1,2))});vs=Object.values(VIEW).filter(v=>v.lvl<10);}const v=vs[0];if(v){while(v.lvl<10)levelUp(v);}}
   else if(k==='down'){const ps=planes.filter(p=>p.alive&&p.state!=='down');if(ps.length)shootDown(pick(ps),null);}
