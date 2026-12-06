@@ -59,14 +59,16 @@ a.btn{text-decoration:none;text-align:center;display:block}
     <input type="text" id="sU" placeholder="seu_usuario" autocomplete="off">
     <label>Chave API do Euler Stream (opcional)</label>
     <input type="password" id="sK" placeholder="cole a chave aqui" autocomplete="off">
-    <div class="chk"><input type="checkbox" id="sSim" checked><label for="sSim" style="margin:0">Pilotos simulados (deixa o céu vivo quando a live está parada)</label></div>
+    <div class="chk"><input type="checkbox" id="sSim" checked><label for="sSim" style="margin:0">Bots teco-tecos (deixam o céu vivo quando não há jogadores)</label></div>
     <div class="row"><button class="btn pri" id="sGo">▶ Decolar</button><button class="btn blu" id="sTest">🧪 Área de teste</button></div>
     <ul class="gl">
+      <li>✈️ Entrou = decola na hora com o seu caça a jato (nome e foto)</li>
       <li>❤️ Curtidas = XP → seu avião evolui até o nível 10</li>
       <li>🌹 Rosa / GG = reabastece e conserta</li>
       <li>🎁 2–19 moedas = drones de escolta</li>
-      <li>🧴 Perfume / 🌶️ Pimenta = rajada de mísseis</li>
-      <li>💣 100+ moedas = bombardeiro · ☢️ 500+ = míssil supremo</li>
+      <li>🧴 Perfume / 🌶️ Pimenta / 20–99 moedas = 💣 bombardeiro</li>
+      <li>🚀 100–499 moedas = rajada de mísseis · ☢️ 500+ = míssil supremo</li>
+      <li>🕊️ A cada 3 min: 40 s de tempo de paz para evoluir</li>
     </ul>
     <p class="note">A chave fica salva só neste aparelho. Sem @ e chave o jogo roda offline (use 🧪 Teste). Toque em qualquer lugar para liberar o som.</p>
   </div>
@@ -88,16 +90,18 @@ a.btn{text-decoration:none;text-align:center;display:block}
   <input type="password" id="oK" placeholder="chave Euler Stream" style="margin-top:6px">
   <div class="row"><button class="btn pri" id="oConn">Conectar</button><button class="btn" id="oDisc">Desconectar</button></div>
   <h3 style="margin-top:14px">⚙️ Jogo</h3>
-  <div class="chk"><input type="checkbox" id="oSim"><label for="oSim" style="margin:0">Pilotos simulados quando a live está parada</label></div>
+  <div class="chk"><input type="checkbox" id="oSim"><label for="oSim" style="margin:0">Bots teco-tecos (sempre equilibrados)</label></div>
   <div class="chk"><input type="checkbox" id="oSnd" checked><label for="oSnd" style="margin:0">Sons</label></div>
   <label>Volume</label><input type="range" id="oVol" min="0" max="100" value="75" style="width:100%">
   <div class="chk"><input type="checkbox" id="oChase" checked><label for="oChase" style="margin:0">Câmera do piloto (3ª pessoa) nos ataques grandes</label></div>
+  <div class="chk"><input type="checkbox" id="oPeace" checked><label for="oPeace" style="margin:0">Tempo de paz (a cada 3 min)</label></div>
   <label>Vida da base</label>
   <select id="oHp"><option value="5000">Rápida (5000)</option><option value="9000" selected>Normal (9000)</option><option value="16000">Longa (16000)</option><option value="30000">Épica (30000)</option></select>
   <label>Qualidade gráfica</label>
   <select id="oQ"><option value="auto" selected>Automática</option><option value="high">Máxima</option><option value="low">Leve (celular fraco)</option></select>
   <div class="row"><button class="btn red" id="oReset">Zerar placar</button><button class="btn" id="oClose">Fechar</button></div>
-  <p class="note">Presentes: Rosa/GG (ou 1 moeda) = conserto + combustível · 2 a 19 moedas = drones de escolta · Perfume, Pimenta ou 20 a 99 moedas = rajada de mísseis · 100 a 499 = bombardeiro · 500+ = míssil supremo. Combos multiplicam.</p>
+  <div class="row"><button class="btn red" id="oExit">🚪 Sair do jogo</button></div>
+  <p class="note">Presentes: Rosa/GG (ou 1 moeda) = conserto + combustível · 2 a 19 moedas = drones de escolta · Perfume, Pimenta ou 20 a 99 moedas = bombardeiro (câmera do piloto) · 100 a 499 = rajada de mísseis · 500+ = míssil supremo. Combos multiplicam.</p>
 </div>
 
 <div class="pn" id="tst" hidden>
@@ -106,11 +110,12 @@ a.btn{text-decoration:none;text-align:center;display:block}
     <button class="btn" data-t="c1">Comentar "1"</button><button class="btn" data-t="c2">Comentar "2"</button>
     <button class="btn" data-t="c10">+10 pilotos</button><button class="btn" data-t="like">❤️ Curtidas</button>
     <button class="btn" data-t="g:Rose:1">🌹 Rosa</button><button class="btn" data-t="g:GG:1">GG</button>
-    <button class="btn" data-t="g:Finger Heart:5">🫰 Drones (5)</button><button class="btn" data-t="g:Perfume:20">🧴 Perfume</button>
-    <button class="btn" data-t="g:Pimenta:10">🌶️ Pimenta</button><button class="btn" data-t="g:Doughnut:30">🍩 Rosquinha (30)</button>
-    <button class="btn" data-t="g:Corgi:299">💣 Bombardeiro</button><button class="btn" data-t="g:Money Gun:500">☢️ Míssil supremo</button>
+    <button class="btn" data-t="g:Finger Heart:5">🫰 Drones (5)</button><button class="btn" data-t="g:Perfume:20">🧴 Perfume (bombardeiro)</button>
+    <button class="btn" data-t="g:Pimenta:10">🌶️ Pimenta (bombardeiro)</button><button class="btn" data-t="g:Doughnut:30">💣 Bombardeiro (30)</button>
+    <button class="btn" data-t="g:Corgi:299">🚀 Rajada de mísseis (299)</button><button class="btn" data-t="g:Money Gun:500">☢️ Míssil supremo</button>
     <button class="btn" data-t="like100">❤️ 100 curtidas (1 jogador)</button><button class="btn" data-t="like250">❤️ 250 curtidas (time)</button>
-    <button class="btn blu" data-t="up1">⬆️ +1 nível</button><button class="btn blu" data-t="lv5">🛫 Nível 5 (decolar)</button>
+    <button class="btn blu" data-t="up1">⬆️ +1 nível</button><button class="btn blu" data-t="para">🪂 Transporte + paraquedistas</button>
+    <button class="btn blu" data-t="bots">🛩️ +2 teco-tecos (bots)</button><button class="btn blu" data-t="peace">🕊️ Tempo de paz</button>
     <button class="btn blu" data-t="combo">🔥 Combo Rosa x15</button><button class="btn blu" data-t="max">⭐ Nível 10</button>
     <button class="btn blu" data-t="down">💥 Derrubar avião</button><button class="btn blu" data-t="ko">🏚️ Destruir base</button>
     <button class="btn" data-t="close">Fechar</button>
@@ -162,7 +167,7 @@ const TEAMS=[
 TEAMS.forEach(T=>{T.head=T.dir>0?Math.PI/2:-Math.PI/2;});
 const BASE_R=250;             // raio do "núcleo" da base (onde o dano conta)
 
-const G={phase:'play',phaseT:0,round:1,hp:[9000,9000],max:9000,score:LS.get('ba-score',[0,0]),shake:0,flash:0,flashCol:'#fff',slow:0,timeK:1,winner:-1,mvp:null,t:0,dmgFx:[0,0],alarmT:[0,0]};
+const G={phase:'play',phaseT:0,round:1,hp:[9000,9000],max:9000,score:LS.get('ba-score',[0,0]),shake:0,flash:0,flashCol:'#fff',slow:0,timeK:1,winner:-1,mvp:null,t:0,dmgFx:[0,0],alarmT:[0,0],peace:0,battleT:0,peaceWarn:0};
 let LOW=false,QUAL='auto';
 let lastReal=-1e9;              // último evento real da LIVE (para o simulador)
 
@@ -478,9 +483,30 @@ function paintSupreme(g,T){
   for(let i=0;i<3;i++){const a=i*TAU/3-Math.PI/2;g.beginPath();g.moveTo(0,0);g.arc(0,0,11,a-.5,a+.5);g.closePath();g.fill();}g.fillStyle='#ffcf1f';g.beginPath();g.arc(0,0,3.4,0,TAU);g.fill();g.fillStyle='#151515';g.beginPath();g.arc(0,0,2.2,0,TAU);g.fill();g.restore();
   P(g,cyl(g,0,-12,0,12,'#25282e','#5b6270','#c9ced8'),()=>{rr(g,-134,-12,12,24,3);},3);}
 
-const PAINTERS=[paintProp,paintJet,paintMissileFighter,paintSuper];
-const TIER_LEN=[60,68,78,90];               // comprimento no mundo
-const TIER_NAME=['HÉLICE','JATO','CAÇA DE MÍSSEIS','SUPERCAÇA'];
+// teco-teco (aviãozinho a hélice de asa alta) — só os bots voam nele
+function paintTeco(g,T){
+  P(g,lit(g,-92,-34,-66,34,T.c1),()=>{rr(g,-90,-34,22,68,8);},3.5);
+  P(g,cyl(g,0,-11,0,11,T.c2,T.c1,T.c3),()=>{g.beginPath();g.moveTo(80,0);g.bezierCurveTo(78,-12,40,-12,10,-11);g.lineTo(-84,-4);g.lineTo(-92,-2);g.lineTo(-92,2);g.lineTo(-84,4);g.lineTo(10,11);g.bezierCurveTo(40,12,78,12,80,0);g.closePath();},4);
+  P(g,T.c2,()=>{rr(g,-96,-2.5,28,5,2.5);},2.5);
+  P(g,glass(g,30,0,12,8),()=>{g.beginPath();g.ellipse(30,0,12,8,0,0,TAU);},3);glint(g,33,-3,4,1.6);
+  P(g,lit(g,-20,-104,20,104,'#f4e3a1'),()=>{rr(g,-16,-104,30,208,10);},4);
+  mirror(g,s=>{g.fillStyle=T.c1;g.fillRect(-14,s*80-9,26,18);panelLine(g,[[-16,s*30],[14,s*30]],.3);panelLine(g,[[-16,s*58],[14,s*58]],.3);
+    g.strokeStyle=OL;g.lineWidth=1.5;g.strokeRect(-14,s*80-9,26,18);});
+  g.fillStyle=T.c1;g.fillRect(-14,-6,26,12);
+  P(g,'#3a3d44',()=>{g.beginPath();g.ellipse(80,0,6,6,0,0,TAU);},2);}
+// transporte de tropas (asa alta, 4 motores) — solta os paraquedistas
+function paintTransport(g,T){
+  P(g,lit(g,-150,-60,-110,60,T.c1),()=>{g.beginPath();g.moveTo(-112,-8);g.lineTo(-138,-56);g.lineTo(-152,-56);g.lineTo(-146,-8);g.lineTo(-146,8);g.lineTo(-152,56);g.lineTo(-138,56);g.lineTo(-112,8);g.closePath();},4);
+  P(g,cyl(g,0,-24,0,24,T.c2,T.c1,T.c3),()=>{g.beginPath();g.moveTo(132,0);g.quadraticCurveTo(126,-24,96,-24);g.lineTo(-100,-21);g.lineTo(-152,-6);g.lineTo(-152,6);g.lineTo(-100,21);g.lineTo(96,24);g.quadraticCurveTo(126,24,132,0);g.closePath();},5);
+  P(g,T.c2,()=>{rr(g,-152,-4,52,8,4);},3);
+  P(g,glass(g,116,0,10,15),()=>{g.beginPath();g.moveTo(130,0);g.quadraticCurveTo(124,-16,110,-15);g.lineTo(110,15);g.quadraticCurveTo(124,16,130,0);g.closePath();},3);glint(g,120,-6,4,2);
+  P(g,lit(g,-20,-152,20,152,T.c1),()=>{rr(g,-16,-152,40,304,10);},5);
+  mirror(g,s=>{for(const yy of [52,102]){P(g,cyl(g,0,s*yy-9,0,s*yy+9,'#24272d','#5b6270','#c9ced8'),()=>{rr(g,8,s*yy-9,42,18,7);},3);}
+    roundel(g,2,s*128,11,T);g.fillStyle=T.acc;g.fillRect(-14,s*143-5,36,10);panelLine(g,[[-16,s*30],[24,s*30]],.3);});
+  g.fillStyle=T.acc;g.fillRect(-64,-20,12,40);panelLine(g,[[60,-23],[60,23]],.3);}
+const PAINTERS=[paintProp,paintJet,paintMissileFighter,paintSuper,paintTeco];
+const TIER_LEN=[60,68,78,90,58];            // comprimento no mundo (4 = teco-teco dos bots)
+const TIER_NAME=['HÉLICE','CAÇA A JATO','CAÇA DE MÍSSEIS','SUPERCAÇA','TECO-TECO'];
 const SPR={};                               // SPR[key][team] = {img, sh, sc}
 function bakeSprite(key,paint,size,len,T){
   const px=size*2,R=2;                      // R: super-amostragem para nitidez
@@ -490,8 +516,9 @@ function bakeSprite(key,paint,size,len,T){
   return {img,sh,sc:len/(220*R),w:px*R,h:px*R};}
 function buildSprites(){
   for(const T of TEAMS){
-    for(let k=0;k<4;k++){(SPR['t'+k]=SPR['t'+k]||[])[T.id]=bakeSprite('t'+k,PAINTERS[k],128,TIER_LEN[k],T);}
+    for(let k=0;k<5;k++){(SPR['t'+k]=SPR['t'+k]||[])[T.id]=bakeSprite('t'+k,PAINTERS[k],128,TIER_LEN[k],T);}
     (SPR.bomber=SPR.bomber||[])[T.id]=bakeSprite('bomber',paintBomber,170,230,T);SPR.bomber[T.id].sc=230/(310*2);
+    (SPR.transport=SPR.transport||[])[T.id]=bakeSprite('transport',paintTransport,170,200,T);SPR.transport[T.id].sc=200/(310*2);
     (SPR.drone=SPR.drone||[])[T.id]=bakeSprite('drone',paintDrone,64,34,T);SPR.drone[T.id].sc=34/(120*2);
     (SPR.supreme=SPR.supreme||[])[T.id]=bakeSprite('supreme',paintSupreme,150,120,T);SPR.supreme[T.id].sc=120/(270*2);}}
 function tierOf(l){return l>=9?3:l>=6?2:l>=3?1:0;}
@@ -662,16 +689,20 @@ function resetGround(){if(GC&&GC0){gctx.save();gctx.setTransform(1,0,0,1,0,0);gc
 //  · anti-autoclicker: no máx. 300 curtidas contadas por jogador por minuto
 //  · presente leve (1–14 moedas, exceto Rosa) = +0,75 nível · comentários e abates não dão nível
 //  · Nv.10 (máximo) = ganha 2 drones de combate que renascem em 30 s
-//  · aqui: Nv.1–4 = artilheiro na bateria antiaérea · Nv.5 = decola com o próprio avião
-const XP={evoluiACada:67,nivelIntervaloSeg:25,maxPorMinuto:300,presenteNivel:.75,leveAte:14,decolaNv:5,maxNv:10,dronesNv10:2,dronesRenasceSeg:30,
+//  · aqui: quem entra (comentário 1/2) vai direto para o PRÓPRIO caça a jato (Nv.1) com nome e foto; o modelo evolui até o Nv.10
+//  · bots só voam teco-tecos (aviõezinhos a hélice); as baterias antiaéreas são defesa da base, sem jogador
+const XP={evoluiACada:67,nivelIntervaloSeg:25,maxPorMinuto:300,presenteNivel:.75,leveAte:14,decolaNv:1,maxNv:10,dronesNv10:2,dronesRenasceSeg:30,
   individualACada:100,grupoACada:250};
 const PLANE_ALT=150;
-function wpnOf(l){return {gun:l>=6?'cannon':'mg',msl:l>=7,laser:l>=8,beam:l>=10};}
-function tierOfLvl(l){return l>=10?3:l>=8?2:l>=7?1:0;}
+// Nv.1–2 metralhadora · Nv.3 canhão · Nv.4 mísseis · Nv.6 caça de mísseis · Nv.7 laser · Nv.8 mísseis duplos · Nv.10 supercaça + raio + drones
+function wpnOf(l){return {gun:l>=3?'cannon':'mg',msl:l>=4,laser:l>=7,beam:l>=10};}
+function tierOfLvl(l){return l>=10?3:l>=6?2:1;}
 const SPEED_K=.85*.85; // velocidade dos aviões (-15% e mais -15%)
-function spdOf(l){return ([0,0,0,0,0,290,305,350,375,395,440][l]||290)*SPEED_K;}
-function turnOf(l){return 2.0+(l-5)*.14;}
-function hpOf(l){return 70+(l-5)*28;}
+function spdOf(l){return ([0,330,338,346,354,362,370,380,392,410,440][l]||330)*SPEED_K;}
+function turnOf(l){return 2.0+(l-1)*.08;}
+function hpOf(l){return Math.round(70+(l-1)*15.5);}
+// teco-teco dos bots: lento, frágil, só metralhadora (igual para os dois times = equilíbrio)
+const TECO={spd:265*SPEED_K,turn:2.1,hp:34,dmg:2.5,cd:.17};
 function planeR(p){return TIER_LEN[p.tier]*.42;}
 const now_=()=>performance.now();
 
@@ -717,12 +748,12 @@ function smaller(){const n=[0,0];for(const v of Object.values(VIEW))if(v.team!=n
 function buildTurrets(){turrets.length=0;for(const T of TEAMS){T.queue=[];for(const p of turretSpots(T))turrets.push({team:T.id,x:p[0],y:p[1],ang:T.head,cd:rnd(0,1),fk:rnd(0,2),hp:420,max:420,dead:0,gunner:null,recoil:0,fl:0,burst:0,od:0});}}
 function seatsOf(tm){return turrets.filter(t=>t.team===tm);}
 // coloca um jogador novo (Nv.<5) na bateria: assento livre > assento de bot simulado > fila
-function seatPlayer(v){if(v.lvl>=XP.decolaNv||v.seat||v.plane)return;const T=TEAMS[v.team];
+function seatPlayer(v){return;/* ninguém senta mais na bateria */const T=TEAMS[v.team];
   const S=seatsOf(v.team);let s=S.find(t=>!t.gunner||t.gunner.bot);
   if(!s&&!v.sim){s=S.find(t=>t.gunner&&t.gunner.sim);if(s){const old=s.gunner;old.seat=null;T.queue.push(old);}}
   if(s){if(s.gunner&&s.gunner.bot){}s.gunner=v;v.seat=s;const i=T.queue.indexOf(v);if(i>=0)T.queue.splice(i,1);ring(s.x,s.y,0,90,.5,T.c1,6);ftext(s.x,s.y-30,30,'🎯 '+v.name,T.c1,26,1.6);}
   else if(!T.queue.includes(v)){if(v.sim)T.queue.push(v);else{const k=T.queue.findIndex(q=>q.sim);if(k>=0)T.queue.splice(k,0,v);else T.queue.push(v);}}}
-function vacate(s){const T=TEAMS[s.team];s.gunner=null;
+function vacate(s){const T=TEAMS[s.team];s.gunner={bot:true,name:'',lvl:1};return;
   // fila primeiro (jogadores reais antes dos simulados); senão um artilheiro bot sem nome
   while(T.queue.length){const q=T.queue.shift();if(q.team===s.team&&!q.plane&&q.lvl<XP.decolaNv&&VIEW[q.id]===q){s.gunner=q;q.seat=s;ftext(s.x,s.y-30,30,'🎯 '+q.name,T.c1,26,1.6);return;}}
   s.gunner={bot:true,name:'Artilheiro',lvl:1};}
@@ -733,7 +764,7 @@ function stepTurrets(dt){
     if(s.dead>0){s.dead-=dt;if(Math.random()<dt*8)emit('smokeD',s.x+rnd(-14,14),s.y+rnd(-14,14),10,{va:rnd(40,80),vx:rnd(6,20),life:rnd(1.5,2.5),s0:16,s1:60,a0:.7});
       if(Math.random()<dt*5)emit('fire',s.x+rnd(-10,10),s.y+rnd(-10,10),6,{va:rnd(20,50),life:rnd(.3,.6),s0:12,s1:26});
       if(s.dead<=0){s.hp=s.max;ring(s.x,s.y,0,80,.5,T.c1,5);}continue;}
-    if(G.phase!=='play')continue;
+    if(G.phase!=='play'||PEACE()){s.ang+=angDiff(s.ang,T.head)*dt;continue;}
     const lv=gunLvl(s),range=480+lv*15;
     let tg=null,bd=range*range;
     for(const p of planes){if(!p.alive||p.team!==en||p.state==='down')continue;const d=(p.x-s.x)**2+(p.y-s.y)**2;if(d<bd){bd=d;tg=p;}}
@@ -754,67 +785,69 @@ function hitTurret(s,dmg){if(s.dead>0)return;s.hp-=dmg;if(s.hp<=0){s.dead=22;boo
 /* ---------- aviões ---------- */
 function maxPlanes(){return LOW?16:30;}
 function launchLane(T){T.lane=((T.lane||0)+1)%3;return (T.lane-1)*34;}
-function spawnPlane(v){if(v.plane&&v.plane.alive)return v.plane;if(G.phase!=='play'||v.lvl<XP.decolaNv)return null;const T=TEAMS[v.team];
+function spawnPlane(v){if(v.plane&&v.plane.alive)return v.plane;if(G.phase!=='play')return null;const T=TEAMS[v.team];const teco=!!v.bot;
   const mine=planes.filter(p=>p.team===v.team&&p.alive);
   if(mine.length>=maxPlanes()){mine.sort((a,b)=>(a.v.sim?0:1)-(b.v.sim?0:1)||a.v.lvl-b.v.lvl);const o=mine[0];if(!o.v.sim&&v.sim)return null;o.alive=false;o.v.plane=null;o.v.back=now_()+4000;}
-  const p={v,team:v.team,x:T.bx+launchLane(T),y:T.by-T.dir*300,ang:T.head,spd:70,alt:0,hp:0,max:0,lvl:v.lvl,tier:tierOfLvl(v.lvl),alive:true,state:'takeoff',t:0,
+  const p={v,team:v.team,x:T.bx+launchLane(T),y:T.by-T.dir*300,ang:T.head,spd:70,alt:0,hp:0,max:0,lvl:v.lvl,tier:teco?4:tierOfLvl(v.lvl),teco,alive:true,state:'takeoff',t:0,
     cdG:rnd(0,.4),cdM:rnd(1,2),cdL:rnd(.5,1.5),cdB:rnd(2,5),tgt:null,tgtT:0,egress:0,roll:0,boost:0,trail:[],wob:rnd(0,TAU),altO:rnd(-25,25),lane:rnd(-260,260),hitT:0,beam:null,smokeT:0,dash:0,aimTur:null};
-  p.max=p.hp=hpOf(v.lvl);v.plane=p;planes.push(p);SFX.takeoff(p.x,p.y,p.tier);
-  if(v.lvl>=XP.maxNv)ensureDrones(v,p);
+  p.max=p.hp=teco?TECO.hp:hpOf(v.lvl);v.plane=p;planes.push(p);if(!teco||Math.random()<.35)SFX.takeoff(p.x,p.y,teco?0:p.tier);
+  if(!teco&&v.lvl>=XP.maxNv)ensureDrones(v,p);
   return p;}
 function enemyBase(tm){return TEAMS[1-tm];}
 function stepPlanes(dt){
   for(const p of planes){if(!p.alive)continue;p.t+=dt;p.hitT=Math.max(0,p.hitT-dt);p.boost=Math.max(0,p.boost-dt);p.dash=Math.max(0,p.dash-dt);
     if(p.state==='down'){stepDown(p,dt);continue;}
-    const T=TEAMS[p.team],EB=enemyBase(p.team),cruise=spdOf(p.lvl)*(p.boost>0?1.45:1)*(p.dash>0?1.3:1);
+    const T=TEAMS[p.team],EB=enemyBase(p.team),cruise=(p.teco?TECO.spd:spdOf(p.lvl))*(p.boost>0?1.45:1)*(p.dash>0?1.3:1)*(PEACE()?.8:1);
     if(p.state==='takeoff'){p.spd=Math.min(cruise,p.spd+cruise*.75*dt);p.alt=Math.min(PLANE_ALT+p.altO,p.alt+(p.t>.6?120*dt:0));
       if(Math.random()<.6)emit('smoke',p.x-Math.cos(p.ang)*30,p.y-Math.sin(p.ang)*30,2,{vx:rnd(-30,30),vy:rnd(-30,30),life:.8,s0:8,s1:30,a0:.4});
       if(p.alt>=PLANE_ALT+p.altO-1&&p.t>1.2)p.state='fly';}
     else{p.alt+=(PLANE_ALT+p.altO+Math.sin(p.t*.8+p.wob)*14-p.alt)*dt;
       // alvo: avião inimigo mais perto, bombardeiro, senão a base inimiga (às vezes uma bateria)
-      p.tgtT-=dt;if(p.tgtT<=0){p.tgtT=.4;p.tgt=null;let bd=680*680;
+      p.tgtT-=dt;if(PEACE()){p.tgt=null;p.aimTur=null;p.tgtT=.3;}else if(p.tgtT<=0){p.tgtT=.4;p.tgt=null;let bd=680*680;
         for(const o of planes){if(!o.alive||o.team===p.team||o.state==='down')continue;const d=(o.x-p.x)**2+(o.y-p.y)**2;if(d<bd){bd=d;p.tgt=o;}}
         for(const b of bombers){if(b.team===p.team||b.state==='down')continue;const d=(b.x-p.x)**2+(b.y-p.y)**2;if(d<bd*1.4){bd=d;p.tgt=b;}}
         if(!p.tgt&&!p.aimTur&&Math.random()<.25){const ts=turrets.filter(s=>s.team!==p.team&&s.dead<=0);if(ts.length)p.aimTur=pick(ts);}}
       let tx,ty;const tg=p.tgt&&(p.tgt.alive!==false)&&p.tgt.state!=='down'?p.tgt:null;
       if(tg){const d=dist(p.x,p.y,tg.x,tg.y),lt=d/1000;tx=tg.x+Math.cos(tg.ang)*tg.spd*lt;ty=tg.y+Math.sin(tg.ang)*tg.spd*lt;}
       else if(p.aimTur&&p.aimTur.dead<=0){tx=p.aimTur.x;ty=p.aimTur.y;}
+      else if(PEACE()){// tempo de paz: volta para a própria base e fica circulando sobre ela
+        const R=230+Math.abs(p.lane)*.5,oa=Math.atan2(p.y-T.by,p.x-T.bx)+.55;tx=T.bx+Math.cos(oa)*R;ty=T.by+Math.sin(oa)*R*.8;p.egress=0;}
       else{p.aimTur=null;tx=EB.bx+p.lane*.6;ty=EB.by+Math.sin(p.t*.7+p.wob)*80;}
       let want=Math.atan2(ty-p.y,tx-p.x);
       if(p.egress>0){p.egress-=dt;want=p.ang+Math.sin(p.wob)*.2;}
       const m=110;if(p.x<m||p.x>WW-m||p.y<m||p.y>WH-m)want=Math.atan2(clamp(p.y,500,WH-500)-p.y,WW/2-p.x);
-      const da=angDiff(p.ang,want),tr=turnOf(p.lvl)*(p.boost>0?1.25:1);p.ang+=clamp(da,-tr*dt,tr*dt);p.roll+=(clamp(da*1.6,-1,1)-p.roll)*Math.min(1,dt*4);
+      const da=angDiff(p.ang,want),tr=(p.teco?TECO.turn:turnOf(p.lvl))*(p.boost>0?1.25:1);p.ang+=clamp(da,-tr*dt,tr*dt);p.roll+=(clamp(da*1.6,-1,1)-p.roll)*Math.min(1,dt*4);
       p.spd+=(cruise-p.spd)*Math.min(1,dt*1.5);
-      const dB=dist(p.x,p.y,EB.bx,EB.by);if(!tg&&dB<170&&p.egress<=0){p.egress=1.5;p.aimTur=null;}
+      const dB=dist(p.x,p.y,EB.bx,EB.by);if(!tg&&!PEACE()&&dB<170&&p.egress<=0){p.egress=1.5;p.aimTur=null;}
       if(p.aimTur&&dist(p.x,p.y,p.aimTur.x,p.aimTur.y)<110&&p.egress<=0){p.egress=1.3;p.aimTur=null;}
       // armas
-      const W_=wpnOf(p.lvl);p.cdG-=dt;p.cdM-=dt;p.cdL-=dt;p.cdB-=dt;
+      const W_=p.teco?{gun:'mg'}:wpnOf(p.lvl);p.cdG-=dt;p.cdM-=dt;p.cdL-=dt;p.cdB-=dt;
       const dT=dist(p.x,p.y,tx,ty),aT=Math.abs(angDiff(p.ang,Math.atan2(ty-p.y,tx-p.x)));
-      if(G.phase==='play'){
+      if(G.phase==='play'&&!PEACE()){
         if(p.cdG<=0&&dT<(tg?470:560)&&aT<.24){fireGun(p,W_.gun);}
-        if(W_.msl&&p.cdM<=0&&dT<820&&aT<1.1){p.cdM=Math.max(1.4,3.1-(p.lvl-7)*.45);fireMissile(p,tg,'msl');if(p.lvl>=9)setTimeout(()=>p.alive&&p.state!=='down'&&fireMissile(p,tg,'msl'),160);}
+        if(W_.msl&&p.cdM<=0&&dT<820&&aT<1.1){p.cdM=Math.max(1.4,3.1-(p.lvl-4)*.28);fireMissile(p,tg,'msl');if(p.lvl>=8)setTimeout(()=>p.alive&&p.state!=='down'&&fireMissile(p,tg,'msl'),160);}
         if(W_.laser&&p.cdL<=0&&dT<600&&aT<.3){p.cdL=p.lvl>=9?.75:1.05;fireLaser(p,tg,tx,ty);}
         if(W_.beam&&p.cdB<=0&&!p.beam&&dT<640&&aT<.22){p.cdB=5.5;p.beam={t:0,dur:1.7};SFX.beamStart(p.x,p.y);}}}
     if(p.beam){p.beam.t+=dt;stepBeam(p,dt);if(p.beam.t>=p.beam.dur)p.beam=null;}
     p.x+=Math.cos(p.ang)*p.spd*dt;p.y+=Math.sin(p.ang)*p.spd*dt;
-    if(!LOW||p.tier>=1){p.trail.push(p.x,p.y,p.alt);if(p.trail.length>3*(p.tier>=1?22:14))p.trail.splice(0,3);}
+    if(!LOW||(p.tier>=1&&p.tier<=3)){p.trail.push(p.x,p.y,p.alt);if(p.trail.length>3*(p.tier>=1&&p.tier<=3?22:12))p.trail.splice(0,3);}
     // dano: fumaça
     if(p.hp<p.max*.45&&Math.random()<dt*14)emit(p.hp<p.max*.25?'smokeD':'smoke',p.x-Math.cos(p.ang)*20,p.y-Math.sin(p.ang)*20,p.alt,{va:rnd(5,20),life:rnd(.8,1.4),s0:8,s1:34,a0:.6});}
   for(let i=planes.length-1;i>=0;i--)if(!planes[i].alive)planes.splice(i,1);}
 function muzzle(p,off){return {x:p.x+Math.cos(p.ang)*TIER_LEN[p.tier]*.5+Math.cos(p.ang+Math.PI/2)*off,y:p.y+Math.sin(p.ang)*TIER_LEN[p.tier]*.5+Math.sin(p.ang+Math.PI/2)*off};}
 function fireGun(p,kind){if(bullets.length>(LOW?160:420))return;const cannon=kind==='cannon',l=p.lvl;
-  p.cdG=cannon?.24:.1;const sp=(cannon?1250:1450)+p.spd;
+  p.cdG=p.teco?TECO.cd:cannon?.24:.1;const sp=(cannon?1250:1450)+p.spd;
   const offs=cannon?[0]:[-TIER_LEN[p.tier]*.3,TIER_LEN[p.tier]*.3];
-  for(const o of offs){const m=muzzle(p,o),a=p.ang+rnd(-.035,.035);bullets.push({k:cannon?'cannon':'mg',x:m.x,y:m.y,alt:p.alt,valt:0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,team:p.team,dmg:cannon?(11+(l-6)*2):(3.6+(l-5)*.4),v:p.v,t:0,life:.42});}
+  for(const o of offs){const m=muzzle(p,o),a=p.ang+rnd(-.035,.035);bullets.push({k:cannon?'cannon':'mg',x:m.x,y:m.y,alt:p.alt,valt:0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,team:p.team,dmg:p.teco?TECO.dmg:cannon?(11+(l-3)*1.4):(3.6+(l-1)*.25),v:p.v,t:0,life:p.teco?.36:.42});}
   if(cannon){const m=muzzle(p,0);bullets.push({k:'mg',x:m.x,y:m.y,alt:p.alt,valt:0,vx:Math.cos(p.ang)*1500,vy:Math.sin(p.ang)*1500,team:p.team,dmg:4,v:p.v,t:0,life:.4});}
-  p.mz=.05;SFX.gun(p.x,p.y,cannon);}
+  p.mz=.05;if(!p.teco||Math.random()<.4)SFX.gun(p.x,p.y,cannon);}
 function fireMissile(p,tg,k,o){if(missiles.length>(LOW?40:110))return;o=o||{};const side=(missiles.length%2?1:-1)*TIER_LEN[p.tier]*.32,m=muzzle(p,side);
-  missiles.push({k,x:m.x,y:m.y,alt:p.alt,ang:p.ang+(o.spread||0),spd:p.spd*.8,tgt:tg||null,team:p.team,dmg:o.dmg||(30+(p.lvl-7)*6),v:p.v,t:0,life:o.life||4.2,ox:rnd(-140,140),oy:rnd(-90,90),trT:0,delay:o.delay||0,turn:o.turn||3.4});
+  missiles.push({k,x:m.x,y:m.y,alt:p.alt,ang:p.ang+(o.spread||0),spd:p.spd*.8,tgt:tg||null,team:p.team,dmg:o.dmg||(30+(p.lvl-4)*3.5),v:p.v,t:0,life:o.life||4.2,ox:rnd(-140,140),oy:rnd(-90,90),trT:0,delay:o.delay||0,turn:o.turn||3.4});
   SFX.missile(m.x,m.y);}
 function fireLaser(p,tg,tx,ty){const m=muzzle(p,0);let x2=tx,y2=ty,hit=null;
   if(tg){x2=tg.x;y2=tg.y;hit=tg;}else{const a=p.ang,L=600;x2=m.x+Math.cos(a)*L;y2=m.y+Math.sin(a)*L;}
   lasers.push({x1:m.x,y1:m.y,x2,y2,alt:p.alt,t:0,life:.18,team:p.team});
-  const dmg=24+(p.lvl-8)*6;
+  const dmg=24+(p.lvl-7)*5;
   if(hit){if(hit.isBomber)damageBomber(hit,dmg,p.v);else damagePlane(hit,dmg,p.v);}
   else{const EB=enemyBase(p.team);if(dist(x2,y2,EB.bx,EB.by)<BASE_R)hitBase(EB.id,dmg,p.v,x2,y2);else for(const s of turrets)if(s.team!==p.team&&dist(x2,y2,s.x,s.y)<50)hitTurret(s,dmg);}
   sparks(x2,y2,p.alt,6,TEAMS[p.team].acc,300);emit('tglow',x2,y2,p.alt,{life:.2,s0:40,s1:90,team:p.team});SFX.laser(m.x,m.y);}
@@ -835,7 +868,7 @@ function shootDown(p,src){p.state='down';p.downT=0;p.spin=rnd(2.5,5)*(Math.rando
   else killFeed(null,v);
   boom(p.x,p.y,p.alt,.55);SFX.hit(p.x,p.y);
   if(v){v.plane=null;v.back=now_()+6500;}
-  if(Math.random()<.6||p.surreal==='duck'||p.surreal==='umbrella'||p.surreal==='balloon')setTimeout(()=>bailOut(p),350);
+  if(Math.random()<(p.teco?.25:.6)||p.surreal==='duck'||p.surreal==='umbrella'||p.surreal==='balloon')setTimeout(()=>bailOut(p),350);
   if(v&&v.drn)for(const d of v.drn)if(d.alive)d.kami=true;}
 function stepDown(p,dt){p.downT+=dt;p.ang+=p.spin*dt;p.spd*=Math.pow(.6,dt);const fallV=50+p.downT*110;
   if(p.surreal==='bounce'&&p.bounced){p.valt-=600*dt;p.alt+=p.valt*dt;}else p.alt-=fallV*dt;
@@ -856,7 +889,7 @@ function bailOut(p){if(chutes.length>24)return;const v=p.v;const kind=p.surreal=
 function stepChutes(dt){for(let i=chutes.length-1;i>=0;i--){const c=chutes[i];c.t+=dt;
   if(c.land>0){c.land+=dt;if(c.land>2.2)chutes.splice(i,1);continue;}
   const sink=c.kind==='balloon'?14:c.kind==='duck'?20:28;c.alt-=sink*dt;c.x+=(c.vx+Math.sin(c.t*1.3+c.sw)*22)*dt;c.y+=c.vy*dt;
-  if(c.alt<=0){c.alt=0;c.land=.01;for(let k=0;k<8;k++)emit('smoke',c.x,c.y,2,{vx:rnd(-60,60),vy:rnd(-60,60),life:.8,s0:8,s1:26,a0:.5});ftext(c.x,c.y,30,'✅ '+c.name+' salvo!','#fff',24,1.6);SFX.land(c.x,c.y);}}}
+  if(c.alt<=0){c.alt=0;c.land=.01;for(let k=0;k<8;k++)emit('smoke',c.x,c.y,2,{vx:rnd(-60,60),vy:rnd(-60,60),life:.8,s0:8,s1:26,a0:.5});if(c.name)ftext(c.x,c.y,30,'✅ '+c.name+' salvo!','#fff',24,1.6);SFX.land(c.x,c.y);}}}
 
 /* ---------- drones (escolta e Nv.10) ---------- */
 function addDrones(v,p,n,life,perm){for(let i=0;i<n;i++){if(v.drn.filter(d=>d.alive).length>=10)break;const T=TEAMS[v.team];
@@ -866,6 +899,7 @@ function ensureDrones(v,p){const perm=v.drn.filter(d=>d.alive&&d.perm).length;if
 function stepDrones(dt){for(const d of drones){if(!d.alive)continue;d.life-=dt;d.cd-=dt;const T=TEAMS[d.team];
     if(d.life<=0){d.alive=false;sparks(d.x,d.y,d.alt,8,T.acc,200);continue;}
     let tx,ty;
+    if(PEACE()&&(d.kami||!d.owner||!d.owner.alive||d.owner.state==='down')){d.orb+=dt*1.2;tx=T.bx+Math.cos(d.orb)*200;ty=T.by+Math.sin(d.orb)*150;const a=Math.atan2(ty-d.y,tx-d.x);d.ang+=angDiff(d.ang,a)*Math.min(1,dt*4);d.spd=Math.min(380*SPEED_K,(d.spd||0)+300*dt);d.x+=Math.cos(d.ang)*d.spd*dt;d.y+=Math.sin(d.ang)*d.spd*dt;continue;}
     if(d.kami||!d.owner||!d.owner.alive||d.owner.state==='down'){d.kami=true;let tg=null,bd=900*900;for(const o of planes){if(o.alive&&o.team!==d.team&&o.state!=='down'){const q=(o.x-d.x)**2+(o.y-d.y)**2;if(q<bd){bd=q;tg=o;}}}
       const EB=enemyBase(d.team);tx=tg?tg.x:EB.bx;ty=tg?tg.y:EB.by;const a=Math.atan2(ty-d.y,tx-d.x);d.ang+=angDiff(d.ang,a)*Math.min(1,dt*5);d.spd=Math.min(620*SPEED_K,d.spd+500*dt);
       d.x+=Math.cos(d.ang)*d.spd*dt;d.y+=Math.sin(d.ang)*d.spd*dt;if(Math.random()<.5)emit('tglow',d.x,d.y,d.alt,{life:.3,s0:14,s1:4,team:d.team});
@@ -874,7 +908,7 @@ function stepDrones(dt){for(const d of drones){if(!d.alive)continue;d.life-=dt;d
       continue;}
     const o=d.owner;d.orb+=dt*2.2;tx=o.x+Math.cos(d.orb)*d.r;ty=o.y+Math.sin(d.orb)*d.r;const px=d.x,py=d.y;d.x+=(tx-d.x)*Math.min(1,dt*6);d.y+=(ty-d.y)*Math.min(1,dt*6);d.alt=o.alt+Math.sin(d.orb*2)*10;
     d.ang=Math.atan2(d.y-py,d.x-px)||o.ang;
-    if(d.cd<=0&&G.phase==='play'){let tg=null,bd=420*420;for(const e of planes){if(e.alive&&e.team!==d.team&&e.state!=='down'){const q=(e.x-d.x)**2+(e.y-d.y)**2;if(q<bd){bd=q;tg=e;}}}
+    if(d.cd<=0&&G.phase==='play'&&!PEACE()){let tg=null,bd=420*420;for(const e of planes){if(e.alive&&e.team!==d.team&&e.state!=='down'){const q=(e.x-d.x)**2+(e.y-d.y)**2;if(q<bd){bd=q;tg=e;}}}
       const EB=enemyBase(d.team);if(!tg&&dist(d.x,d.y,EB.bx,EB.by)<460){d.cd=.5;const a=Math.atan2(EB.by-d.y,EB.bx-d.x);bullets.push({k:'drone',x:d.x,y:d.y,alt:d.alt,valt:0,vx:Math.cos(a)*1300,vy:Math.sin(a)*1300,team:d.team,dmg:4,v:d.v,t:0,life:.5});SFX.droneShot(d.x,d.y);}
       else if(tg){d.cd=.42;const a=Math.atan2(tg.y-d.y,tg.x-d.x);bullets.push({k:'drone',x:d.x,y:d.y,alt:d.alt,valt:0,vx:Math.cos(a)*1300,vy:Math.sin(a)*1300,team:d.team,dmg:4.5,v:d.v,t:0,life:.45});SFX.droneShot(d.x,d.y);}}}
   for(let i=drones.length-1;i>=0;i--)if(!drones[i].alive){const d=drones[i];drones.splice(i,1);const k=d.v.drn.indexOf(d);if(k>=0)d.v.drn.splice(k,1);}
@@ -914,9 +948,9 @@ function stepBullets(dt){
       for(const s of turrets)if(s.team!==b.team&&dist(b.x,b.y,s.x,s.y)<95)hitTurret(s,260);}}}
 
 /* ---------- base ---------- */
-function hitBase(tm,dmg,v,x,y){if(G.phase!=='play'||dmg<=0)return;const before=G.hp[tm];G.hp[tm]=Math.max(0,G.hp[tm]-dmg);if(v)v.dmg=(v.dmg||0)+dmg;G.dmgFx[tm]=.25;
+function hitBase(tm,dmg,v,x,y){if(G.phase!=='play'||dmg<=0||PEACE())return;const before=G.hp[tm];G.hp[tm]=Math.max(0,G.hp[tm]-dmg);if(v)v.dmg=(v.dmg||0)+dmg;G.dmgFx[tm]=.25;
   const k0=before/G.max,k1=G.hp[tm]/G.max;
-  for(const th of [.5,.25,.1])if(k0>th&&k1<=th){const T=TEAMS[tm];bigText('🚨 BASE '+T.name+' '+Math.round(th*100)+'%!',T.c1,th===.1?'Última chance!':'Defendam a base!');SFX.alarm();}
+  for(const th of [.5,.25,.1])if(k0>th&&k1<=th){const T=TEAMS[tm];hudPeek(6);bigText('🚨 BASE '+T.name+' '+Math.round(th*100)+'%!',T.c1,th===.1?'Última chance!':'Defendam a base!');SFX.alarm();}
   if(G.hp[tm]<=0)baseDown(tm);}
 function stepBaseFx(dt){for(const T of TEAMS){const k=1-G.hp[T.id]/G.max;const n=Math.floor(k*9);T.fires=T.fires||[];
     while(T.fires.length<n)T.fires.push([T.bx+rnd(-420,420),T.by+rnd(-300,300),rnd(.6,1.3)]);
@@ -927,8 +961,10 @@ function stepBaseFx(dt){for(const T of TEAMS){const k=1-G.hp[T.id]/G.max;const n
 /* ---------- presentes ---------- */
 function giftKind(name,coins){const nm=String(name||'').toLowerCase().trim();
   if(/^(rose|rosa|gg)$/.test(nm))return 'repair';
-  if(/perfume|pimenta|pepper|chili|chilli/.test(nm))return 'salvo';
-  if(coins>=500)return 'supreme';if(coins>=100)return 'bomber';if(coins>=20)return 'salvo';if(coins>=2)return 'drones';return 'repair';}
+  if(coins>=500)return 'supreme';
+  if(coins>=100)return 'salvo';                                   // 100–499 moedas = rajada de mísseis teleguiados
+  if(/perfume|pimenta|pepper|chili|chilli/.test(nm)||coins>=20)return 'bomber';   // Perfume, Pimenta e 20–99 moedas = bombardeiro + câmera do piloto
+  if(coins>=2)return 'drones';return 'repair';}
 function power(v,name,coins,count){const T=TEAMS[v.team];coins=coins||1;count=Math.max(1,count||1);const kind=giftKind(name,coins);
   giftCard(v,name,count,coins,kind);
   // presente leve (até 14 moedas, exceto Rosa) = +0,75 nível cada — igual aos outros jogos de guerra
@@ -936,10 +972,11 @@ function power(v,name,coins,count){const T=TEAMS[v.team];coins=coins||1;count=Ma
   if(!v.sim)v.gifts=(v.gifts||0)+coins*count;
   const p=v.plane&&v.plane.alive&&v.plane.state!=='down'?v.plane:null;
   if(kind==='repair'){if(p){p.hp=p.max;p.boost=6;ring(p.x,p.y,p.alt,110,.6,'#7dff8a',8);ftext(p.x,p.y,p.alt+40,'🔧⛽ CONSERTADO!','#7dff8a',28,1.4);for(let i=0;i<14;i++)emit('tglow',p.x+rnd(-40,40),p.y+rnd(-40,40),p.alt,{va:rnd(30,80),life:rnd(.4,.8),s0:12,s1:2,team:v.team});}
-      else{const s=v.seat;const tgts=s?[s]:seatsOf(v.team);for(const t of tgts){t.hp=t.max;t.dead=0;t.od=Math.max(t.od,5);ring(t.x,t.y,0,80,.5,'#7dff8a',6);}ftext(T.bx,T.by,60,'🔧 BATERIAS CONSERTADAS','#7dff8a',30,1.6);}
+      else{const tgts=seatsOf(v.team);for(const t of tgts){t.hp=t.max;t.dead=0;t.od=Math.max(t.od,5);ring(t.x,t.y,0,80,.5,'#7dff8a',6);}ftext(T.bx,T.by,60,'🔧 BATERIAS CONSERTADAS','#7dff8a',30,1.6);}
       SFX.repair(T.bx,T.by);}
   else if(kind==='drones'){const n=Math.min(8,Math.max(1,Math.floor(1+coins/5))*count);const host=p;if(host)addDrones(v,host,n,32);else{addDrones(v,null,n,32);for(const d of v.drn)if(!d.owner)d.kami=true;}
     bigText('🛸 '+v.name+': '+n+' DRONES!',T.c1,'Escolta de combate');SFX.drones(T.bx,T.by);}
+  else if(PEACE()&&(kind==='salvo'||kind==='bomber'||kind==='supreme')){PEACE_Q.push({v,kind,coins,count});popup('🕊️ '+v.name+': ataque guardado para a batalha',T.c1);}
   else if(kind==='salvo'){const n=Math.min(40,Math.round(clamp(6+coins*.35,6,18)*Math.min(count,3)));salvo(v,n);}
   else if(kind==='bomber'){const n=Math.min(3,count);callBomber(v,n,coins);}
   else if(kind==='supreme'){const n=Math.min(2,count);for(let i=0;i<n;i++)setTimeout(()=>supreme(v,coins),i*900);}}
@@ -1006,8 +1043,8 @@ function onLikeXP(v,n){const t=now_()/1000;
   const T=TEAMS[v.team];
   // marcos de curtidas (como nos outros jogos): 100 suas = escolta / 250 do time = baterias em sobrecarga
   v.likeInd=(v.likeInd||0)+n;while(v.likeInd>=XP.individualACada){v.likeInd-=XP.individualACada;const p=v.plane&&v.plane.alive&&v.plane.state!=='down'?v.plane:null;
-    if(p){addDrones(v,p,2,25);ftext(p.x,p.y,p.alt+40,'❤️ 100 curtidas: +2 drones',T.c1,24,1.6);}else if(v.seat){v.seat.od=10;ftext(v.seat.x,v.seat.y,40,'❤️ 100 curtidas: tiro rápido!',T.c1,24,1.6);}}
-  T.likeGrp=(T.likeGrp||0)+n;while(T.likeGrp>=XP.grupoACada){T.likeGrp-=XP.grupoACada;for(const s of seatsOf(T.id))s.od=Math.max(s.od,12);bigText('⭐ 250 curtidas do time '+T.name+'!',T.c1,'Baterias antiaéreas em sobrecarga');SFX.gift();}
+    if(p){addDrones(v,p,2,25);ftext(p.x,p.y,p.alt+40,'❤️ 100 curtidas: +2 drones',T.c1,24,1.6);}else{for(const s of seatsOf(T.id))s.od=Math.max(s.od,8);ftext(T.bx,T.by,40,'❤️ 100 curtidas de '+v.name+': baterias em tiro rápido!',T.c1,24,1.6);}}
+  T.likeGrp=(T.likeGrp||0)+n;while(T.likeGrp>=XP.grupoACada){T.likeGrp-=XP.grupoACada;for(const s of seatsOf(T.id))s.od=Math.max(s.od,12);bigText('⭐ 250 curtidas do time '+T.name+'!',T.c1,'Baterias em sobrecarga + paraquedistas');SFX.gift();launchTransport(T.id);}
   // +1 nível a cada 67 curtidas, no máximo 1 nível a cada 25 s pelas curtidas (saltos rápidos ficam com os presentes)
   const E=XP.evoluiACada;v.likes=Math.min((v.likes||0)+n,E*2);
   if(v.likes>=E&&v.lvl<XP.maxNv&&(!v.lkLvlT||t-v.lkLvlT>=XP.nivelIntervaloSeg)){v.likes-=E;v.lkLvlT=t;levelUp(v);}}
@@ -1015,9 +1052,7 @@ function levelUp(v,silent){if(v.lvl>=XP.maxNv)return;if(v.sim)silent=true;v.lvl+
   if(p){const oldT=p.tier;p.lvl=v.lvl;p.tier=tierOfLvl(v.lvl);p.max=hpOf(v.lvl);p.hp=p.max;ring(p.x,p.y,p.alt,120,.6,T.acc,8);for(let i=0;i<16;i++)emit('tglow',p.x+rnd(-50,50),p.y+rnd(-50,50),p.alt,{va:rnd(20,60),life:rnd(.4,.9),s0:14,s1:2,team:v.team});
     if(p.tier!==oldT&&!silent){bigText('✈️ '+v.name+' EVOLUIU!',T.acc,TIER_NAME[p.tier]+' · Nv.'+v.lvl);SFX.evolve();flash(.15,T.c3);}
     if(v.lvl>=XP.maxNv){ensureDrones(v,p);if(!silent)bigText('🛸 '+v.name+' chegou ao Nv.10!',T.acc,'Supercaça + raio + 2 drones de combate');}}
-  else if(v.seat){const s=v.seat;ring(s.x,s.y,0,90,.5,T.acc,6);}
-  if(!silent){popup('⬆️ '+v.name+' subiu para Nv.'+v.lvl,T.c1);SFX.lvl();}
-  if(v.lvl>=XP.decolaNv&&!v.plane){promote(v,silent);}}
+  if(!silent){popup('⬆️ '+v.name+' subiu para Nv.'+v.lvl,T.c1);SFX.lvl();}}
 function promote(v,silent){if(v.sim)silent=true;const T=TEAMS[v.team];const s=v.seat;if(s){vacate(s);v.seat=null;}const i=T.queue.indexOf(v);if(i>=0)T.queue.splice(i,1);
   const p=spawnPlane(v);if(p&&!silent){bigText('🛫 '+v.name+' DECOLOU!',T.c1,'Nv.5 · deixou a bateria antiaérea');SFX.crowd(.6);}}
 
@@ -1027,17 +1062,203 @@ function baseDown(tm){if(G.phase!=='play')return;G.phase='end';G.phaseT=0;G.winn
   for(let k=0;k<14;k++)setTimeout(()=>boom(T.bx+rnd(-460,460),T.by+rnd(-320,320),0,rnd(1.2,2.2)),k*170);
   for(const p of planes)if(p.alive&&p.team===tm&&p.state!=='down')setTimeout(()=>p.alive&&p.state!=='down'&&shootDown(p,null),rnd(200,2400));
   for(const s of turrets)if(s.team===tm){s.dead=999;}
+  G.peace=0;PEACE_Q.length=0;for(const s of troops)if(s.team===tm)killTroop(s);hudPeek(9);
   const vs=Object.values(VIEW).filter(v=>v.team===G.winner).sort((a,b)=>(b.dmg||0)-(a.dmg||0));G.mvp=vs[0]||null;
   camWide(T.bx,T.by);}
 function newRound(){G.max=Number($('oHp').value)||9000;G.hp=[G.max,G.max];G.phase='play';G.phaseT=0;G.round++;G.winner=-1;
-  for(const a of [planes,bullets,missiles,lasers,bombs,flaks,chutes,drones,bombers,supremes,fires])a.length=0;
+  for(const a of [planes,bullets,missiles,lasers,bombs,flaks,chutes,drones,bombers,supremes,fires,transports,troops,gshots,PEACE_Q])a.length=0;
+  G.peace=0;G.battleT=0;G.peaceWarn=0;CAM.ev=null;CAM.shot=null;CAM.step=-1;paraT=6;botEvT=rnd(12,20);for(const T of TEAMS)T.botT=rnd(0,2);hudPeek(6);
   for(const T of TEAMS){T.fires=[];}
   resetGround();for(const s of turrets){s.dead=0;s.hp=s.max;}
-  const t=now_();for(const v of Object.values(VIEW)){v.dmg=0;v.plane=null;v.drn=[];if(t-v.act<300000){if(v.lvl>=XP.decolaNv)v.back=t+rnd(300,2500);}else v.back=0;}
+  const t=now_();for(const v of Object.values(VIEW)){v.dmg=0;v.plane=null;v.drn=[];if(t-v.act<300000&&!v.sim)v.back=t+rnd(300,2500);else v.back=0;}
   bigText('RODADA '+G.round+' — DECOLAR!','#fff','Comente 1 ou 2 para entrar');SFX.crowd(.5);}
 function stepRound(dt){G.phaseT+=dt;if(G.phase==='end'&&G.phaseT>9)newRound();}
 function respawnTick(){if(G.phase!=='play')return;const t=now_();
   for(const v of Object.values(VIEW)){if(v.plane||v.lvl<XP.decolaNv||!v.back||t<v.back)continue;if(t-v.act>300000){v.back=0;continue;}if(v.sim&&Math.random()<.5){v.back=t+rnd(1000,4000);continue;}v.back=0;spawnPlane(v);}}
+
+/* ============ TEMPO DE PAZ (a cada 3 min de batalha: 40 s sem combate) ============ */
+// todos voltam para a própria base e ficam circulando; curtidas e presentes continuam evoluindo os aviões.
+// Ataques de presente (bombardeiro, rajada, supremo) feitos na paz ficam guardados e saem quando a batalha volta.
+const PAZ={cadaSeg:180,duraSeg:40};
+const PEACE_Q=[];
+let RDT=0;                      // passo de tempo real (para os timers de tela)
+function PEACE(){return G.peace>0;}
+function peaceOn(){const e=$('oPeace');return !e||e.checked;}
+function startPeace(){if(G.phase!=='play'||PEACE())return;G.peace=PAZ.duraSeg;G.battleT=0;G.peaceWarn=0;
+  if(CAM.mode==='chase'){CAM.queue.length=0;endChase();}CAM.focus=null;CAM.ev=null;CAM.shot=null;CAM.step=-1;
+  bullets.length=0;missiles.length=0;lasers.length=0;flaks.length=0;bombs.length=0;
+  for(const p of planes)p.beam=null;
+  // bombardeiro que ainda não soltou as bombas e míssil supremo em voo: voltam a sair quando a batalha recomeçar
+  for(const b of bombers){if(b.state==='down')continue;if(b.lead&&b.bombsLeft>=20)PEACE_Q.push({v:b.v,kind:'bomber',coins:20,count:1});b.bombsLeft=0;b.state='out';}
+  for(let i=supremes.length-1;i>=0;i--){const m=supremes[i];PEACE_Q.push({v:m.v,kind:'supreme',coins:500,count:1});supremes.splice(i,1);}
+  for(const tr of transports){tr.drop=0;tr.dropping=false;tr.state='out';}
+  bigText('🕊️ TEMPO DE PAZ!','#ffffff','Todos voltam para a base · '+PAZ.duraSeg+' s para evoluir');SFX.crowd(.4);hudPeek(PAZ.duraSeg);}
+function endPeace(){G.peace=0;G.battleT=0;bigText('⚔️ BATALHA!','#ffd23f','O combate recomeçou!');SFX.alarm();SFX.crowd(.6);CAM.shot=null;CAM.step=-1;
+  const q=PEACE_Q.splice(0);
+  q.forEach((a,i)=>setTimeout(()=>{if(G.phase!=='play'||PEACE())return;const v=a.v;if(!v)return;
+    if(a.kind==='salvo')salvo(v,Math.min(40,Math.round(clamp(6+a.coins*.35,6,18)*Math.min(a.count,3))));
+    else if(a.kind==='bomber')callBomber(v,Math.min(3,a.count),a.coins);
+    else if(a.kind==='supreme')supreme(v,a.coins);},1500+i*1100));}
+function stepPeace(dt){if(G.phase!=='play')return;
+  if(PEACE()){G.peace=Math.max(0,G.peace-dt);if(G.peace<=0)endPeace();return;}
+  if(!peaceOn()){G.battleT=0;return;}
+  G.battleT=(G.battleT||0)+dt;
+  if(G.battleT>=PAZ.cadaSeg-10&&!G.peaceWarn){G.peaceWarn=1;popup('🕊️ Tempo de paz em 10 s','#ffffff');}
+  if(G.battleT>=PAZ.cadaSeg)startPeace();}
+
+/* ============ BOTS: só teco-tecos (mesmo ritmo dos soldados da Guerra Moderna) ============ */
+// Guerra Moderna: cada base solta 1 tropa a cada 3,6 s (começo defasado 0–2 s) e, a cada 22–40 s, um "evento" com mais 2
+// (intervalos ×1,6 com jogadores na live e ×3 com mais de 3). Aqui cada tropa é um teco-teco, com limite por time.
+// Os dois times recebem exatamente o mesmo ritmo; quem está perdendo ganha reforço mais rápido.
+const BOTS={cadaSeg:3.6,eventoSeg:[22,40],porTime:8,porTimeLeve:5};
+function realPlayers(){let n=0;const t=now_();for(const v of Object.values(VIEW))if(!v.sim&&t-v.act<300000)n++;return n;}
+function tecoCount(tm){let n=0;for(const p of planes)if(p.alive&&p.teco&&p.team===tm&&p.state!=='down')n++;return n;}
+function botPilot(tm){return {id:'bot',name:'',team:tm,lvl:1,sim:true,bot:true,dmg:0,kills:0,drn:[],plane:null,act:0};}
+function spawnTeco(tm){if(G.phase!=='play'||PEACE())return null;return spawnPlane(botPilot(tm));}
+// lado mais fraco: vida da base menor; empatado, o time com menos força de jogadores reais no ar
+function weakTeam(){const d=G.hp[0]-G.hp[1];if(Math.abs(d)>G.max*.02)return d<0?0:1;
+  const pw=[0,0];for(const p of planes)if(p.alive&&!p.teco&&p.state!=='down')pw[p.team]+=2+p.lvl;
+  if(Math.abs(pw[0]-pw[1])>2)return pw[0]<pw[1]?0:1;return -1;}
+let botEvT=rnd(12,20);
+function botTick(dt){if(!$('oSim').checked||G.phase!=='play'||PEACE())return;
+  const real=realPlayers(),k=real>3?3:real>0?1.6:1,cap=Math.max(2,Math.round((LOW?BOTS.porTimeLeve:BOTS.porTime)/(real>3?2:1)));
+  const lose=weakTeam(),diff=Math.abs(G.hp[0]-G.hp[1])/G.max;
+  for(const T of TEAMS){if(T.botT==null)T.botT=rnd(0,2);T.botT-=dt;
+    if(T.botT<=0){let every=BOTS.cadaSeg*k;if(lose>=0)every*=T.id===lose?clamp(.8-diff*2,.4,.8):clamp(1.25+diff*3,1.25,2.2);T.botT=every;
+      if(tecoCount(T.id)<cap+(T.id===lose?2:0))spawnTeco(T.id);}}
+  botEvT-=dt;if(botEvT<=0){botEvT=rnd(BOTS.eventoSeg[0],BOTS.eventoSeg[1])*k;
+    if(lose>=0){spawnTeco(lose);setTimeout(()=>spawnTeco(lose),700);}else{spawnTeco(0);spawnTeco(1);}}}
+
+/* ============ EQUILÍBRIO: nenhuma base apanha sozinha por muito tempo ============ */
+// Só bots: passou de 2% de diferença, a base mais danificada é reparada até empatar (bem equilibrado).
+// Com jogadores reais: a partir de 25% de diferença entra um reparo leve + baterias em sobrecarga do lado que perde.
+let balFx=0;
+function balanceTick(dt){if(G.phase!=='play'||PEACE())return;const real=realPlayers(),d=G.hp[0]-G.hp[1],lim=G.max*(real?.25:.02);
+  if(Math.abs(d)<=lim||G.hp[0]<=0||G.hp[1]<=0)return;const lo=d<0?0:1,T=TEAMS[lo];
+  G.hp[lo]=Math.min(G.max,G.hp[lo]+Math.min(Math.abs(d)-lim*.6,G.max*(real?.003:.012)*dt));
+  if(real)for(const s of seatsOf(lo))s.od=Math.max(s.od,1);
+  balFx-=dt;if(balFx<=0){balFx=4;ftext(T.bx+rnd(-200,200),T.by+rnd(-120,120),60,'🔧 Reparo da base','#7dff8a',24,1.6);}}
+
+/* ============ TRANSPORTES + PARAQUEDISTAS (enfeitam a cena com combate em terra) ============ */
+// A cada ~12–16 s decola um avião de transporte, alternando os lados; ele solta paraquedistas perto do meio do mapa,
+// que lutam no chão contra os paraquedistas do outro time e, se ninguém os parar, atiram na base inimiga.
+const PARA={cadaSeg:[24,32],porVoo:6,vida:30,alcance:240,dano:4,cad:.6,vel:30,maxPorTime:16,danoBase:1.2};
+const PARA_SPD=240*SPEED_K;
+const transports=[],troops=[],gshots=[];
+let paraT=8,paraSide=Math.random()<.5?0:1,groundCamT=0;
+function troopCount(tm){let n=0;for(const s of troops)if(s.team===tm&&s.state!=='dead')n++;return n;}
+// equilíbrio em terra: quem tem menos paraquedistas recebe até +4 no voo; quem já tem 4 a mais recebe só 2
+function paraDrop(tm){const mine=troopCount(tm),oth=troopCount(1-tm);const n=mine-oth>=4?2:PARA.porVoo+Math.max(0,Math.min(4,oth-mine));return Math.max(0,Math.min(n,PARA.maxPorTime-mine));}
+function launchTransport(tm){if(G.phase!=='play'||PEACE())return null;const T=TEAMS[tm];if(transports.filter(t=>t.team===tm).length>=2)return null;
+  const dz={x:WW/2+rnd(-300,300),y:WH/2+T.dir*rnd(-80,160)};
+  const tr={team:tm,x:T.bx+rnd(-30,30),y:T.by-T.dir*300,alt:0,ang:T.head,spd:40,state:'takeoff',t:0,dz,drop:paraDrop(tm),dropT:0,dropping:false,fade:1,outT:0};
+  transports.push(tr);SFX.takeoff(tr.x,tr.y,0);popup('🪂 Transporte '+T.name+' decolou com paraquedistas',T.c1);return tr;}
+function paraTick(dt){if(G.phase!=='play'||PEACE())return;paraT-=dt;if(paraT<=0){paraT=rnd(PARA.cadaSeg[0],PARA.cadaSeg[1])/2;const d=troopCount(0)-troopCount(1);paraSide=Math.abs(d)>=3?(d<0?0:1):1-paraSide;launchTransport(paraSide);}}   // alterna os lados; se um lado tem bem menos paraquedistas, ele vai primeiro
+function dropTrooper(tr){const T=TEAMS[tr.team];
+  troops.push({team:tr.team,x:tr.x-Math.cos(tr.ang)*70+rnd(-20,20),y:tr.y-Math.sin(tr.ang)*70+rnd(-20,20),alt:tr.alt-20,state:'air',hp:PARA.vida,cd:rnd(.3,1),t:0,sw:rnd(0,TAU),kind:'chute',land:0,name:'',
+    vx:rnd(-24,24),vy:rnd(-18,18),ang:T.head,walk:0,tg:null,tgT:0,fighting:0,deadT:0});
+  if(Math.random()<.4)SFX.chute(tr.x,tr.y);}
+function stepTransports(dt){for(let i=transports.length-1;i>=0;i--){const tr=transports[i];tr.t+=dt;const T=TEAMS[tr.team];
+    if(tr.state==='takeoff'){tr.spd=Math.min(PARA_SPD,tr.spd+70*dt);if(tr.t>1.4)tr.alt=Math.min(230,tr.alt+55*dt);if(tr.alt>=110)tr.state='fly';
+      if(Math.random()<.5)emit('smoke',tr.x-Math.cos(tr.ang)*60,tr.y-Math.sin(tr.ang)*60,2,{vx:rnd(-30,30),vy:rnd(-30,30),life:.9,s0:10,s1:36,a0:.4});}
+    else if(tr.state==='fly'){tr.alt+=(230-tr.alt)*dt;tr.spd+=(PARA_SPD-tr.spd)*dt;
+      if(!tr.dropping){const want=Math.atan2(tr.dz.y-tr.y,tr.dz.x-tr.x);tr.ang+=clamp(angDiff(tr.ang,want),-.6*dt,.6*dt);if(dist(tr.x,tr.y,tr.dz.x,tr.dz.y)<240)tr.dropping=true;}
+      if(tr.dropping){if(tr.drop>0){tr.dropT-=dt;if(tr.dropT<=0){tr.dropT=.32;tr.drop--;dropTrooper(tr);}}else tr.state='out';}
+      if(tr.t>34)tr.state='out';}
+    else{tr.outT+=dt;const want=Math.atan2(T.by-tr.y,T.bx-tr.x);tr.ang+=clamp(angDiff(tr.ang,want),-.7*dt,.7*dt);
+      if(dist(tr.x,tr.y,T.bx,T.by)<420||tr.outT>18){tr.alt=Math.max(0,tr.alt-45*dt);tr.fade-=dt*.45;}
+      if(tr.fade<=0){transports.splice(i,1);continue;}}
+    tr.x+=Math.cos(tr.ang)*tr.spd*dt;tr.y+=Math.sin(tr.ang)*tr.spd*dt;}}
+function shootTroop(s,x,y){gshots.push({x1:s.x+Math.cos(s.ang)*14,y1:s.y+Math.sin(s.ang)*14,x2:x+rnd(-8,8),y2:y+rnd(-8,8),t:0,team:s.team});if(gshots.length>80)gshots.shift();
+  if(Math.random()<.22)SFX.gun(s.x,s.y,false);}
+function killTroop(s){if(s.state==='dead')return;s.state='dead';s.deadT=0;for(let k=0;k<4;k++)emit('smoke',s.x,s.y,4,{vx:rnd(-40,40),vy:rnd(-40,40),va:rnd(10,30),life:.8,s0:6,s1:20,a0:.5});sparks(s.x,s.y,4,4,'#ffd27a',160);}
+function stepTroops(dt){let fn=[0,0],fx=0,fy=0,fc=0;
+  for(let i=troops.length-1;i>=0;i--){const s=troops[i];s.t+=dt;const T=TEAMS[s.team],EB=enemyBase(s.team);s.fighting=Math.max(0,s.fighting-dt);
+    if(s.state==='air'){s.alt-=42*dt;s.x+=(s.vx+Math.sin(s.t*1.3+s.sw)*18)*dt;s.y+=s.vy*dt;
+      if(s.alt<=0){s.alt=0;s.state='ground';for(let k=0;k<5;k++)emit('smoke',s.x,s.y,2,{vx:rnd(-50,50),vy:rnd(-50,50),life:.7,s0:6,s1:20,a0:.45});}continue;}
+    if(s.state==='dead'){s.deadT+=dt;if(s.deadT>2.5)troops.splice(i,1);continue;}
+    if(PEACE()){// tempo de paz: recuam para a própria base
+      s.ang=Math.atan2(T.by-s.y,T.bx-s.x);s.x+=Math.cos(s.ang)*PARA.vel*2*dt;s.y+=Math.sin(s.ang)*PARA.vel*2*dt;s.walk+=dt*12;if(dist(s.x,s.y,T.bx,T.by)<BASE_R)troops.splice(i,1);continue;}
+    s.tgT-=dt;if(s.tgT<=0){s.tgT=.5;s.tg=null;let bd=620*620;for(const o of troops){if(o.team===s.team||o.state!=='ground')continue;const d=(o.x-s.x)**2+(o.y-s.y)**2;if(d<bd){bd=d;s.tg=o;}}}
+    const tg=s.tg&&s.tg.state==='ground'?s.tg:null;s.cd-=dt;
+    if(tg){const d=dist(s.x,s.y,tg.x,tg.y);s.ang=Math.atan2(tg.y-s.y,tg.x-s.x);
+      if(d>PARA.alcance){s.x+=Math.cos(s.ang)*PARA.vel*dt;s.y+=Math.sin(s.ang)*PARA.vel*dt;s.walk+=dt*8;}
+      else{s.fighting=1;if(s.cd<=0){s.cd=PARA.cad*rnd(.8,1.3);shootTroop(s,tg.x,tg.y);if(Math.random()<.55){tg.hp-=PARA.dano;tg.fighting=1;if(tg.hp<=0)killTroop(tg);}}}}
+    else{const d=dist(s.x,s.y,EB.bx,EB.by);s.ang=Math.atan2(EB.by-s.y,EB.bx-s.x);
+      if(d>BASE_R+40){s.x+=Math.cos(s.ang)*PARA.vel*dt;s.y+=Math.sin(s.ang)*PARA.vel*dt;s.walk+=dt*8;}
+      else if(s.cd<=0&&G.phase==='play'){s.cd=PARA.cad*1.5;s.fighting=1;shootTroop(s,EB.bx+rnd(-90,90),EB.by+rnd(-90,90));hitBase(EB.id,PARA.danoBase,null,s.x,s.y);}}
+    // não se amontoam
+    for(const o of troops){if(o===s||o.state!=='ground')continue;const dx=s.x-o.x,dy=s.y-o.y,q=dx*dx+dy*dy;if(q>0&&q<26*26){const k=(26-Math.sqrt(q))*.5*dt*4;s.x+=dx/Math.sqrt(q)*k;s.y+=dy/Math.sqrt(q)*k;}}
+    if(s.fighting>0){fn[s.team]++;fx+=s.x;fy+=s.y;fc++;}}
+  // câmera: quando o combate em terra começa, o diretor dá um close nele
+  groundCamT-=dt;if(fn[0]&&fn[1]&&fc>=3&&groundCamT<=0){groundCamT=25;camEvent(fx/fc,fy/fc,3,'chao',null,7,1.12);}
+  for(let i=gshots.length-1;i>=0;i--){gshots[i].t+=dt;if(gshots[i].t>.09)gshots.splice(i,1);}}
+
+/* ============ DIRETOR DE CÂMERA (igual à Guerra Moderna / Guerra pelo Trono) ============ */
+// Ciclo: mapa inteiro (as duas bases) 7–9 s → combate mais quente (ou combate em terra / sobrevoo) → uma base → a outra base → mapa inteiro…
+// A base mostrada primeiro alterna a cada ciclo. Acontecimentos (combate em terra, jogador entrando) ganham um close curto.
+const ZFULL=Math.min(W/WW,H/WH);
+function camEvent(x,y,prio,tag,follow,dur,z){if(CAM.mode==='chase'||PEACE()||G.phase!=='play'||CAM.focus)return;if(CAM.ev&&CAM.ev.prio>=prio)return;
+  const n=now_();CAM.evLast=CAM.evLast||{};if(CAM.evLast[tag]&&n-CAM.evLast[tag]<(tag==='entra'?10000:20000))return;CAM.evLast[tag]=n;
+  CAM.ev={x,y,prio,tag,follow,t:0,dur:dur||4,z:z||1};}
+function hotspot(){const m=new Map();let best=null,bs=0;
+  const cell=(x,y)=>{const k=Math.floor(x/500)+','+Math.floor(y/500);let c=m.get(k);if(!c){c={n:[0,0],x:0,y:0,c:0,w:0};m.set(k,c);}return c;};
+  for(const p of planes){if(!p.alive||p.state==='down')continue;const c=cell(p.x,p.y);c.n[p.team]+=p.teco?1:2;c.x+=p.x;c.y+=p.y;c.c++;}
+  for(const h of HOT){if(h.t>2.5)continue;const c=cell(h.x,h.y);c.w+=h.w*2;c.x+=h.x;c.y+=h.y;c.c++;}
+  for(const c of m.values()){const s=Math.min(c.n[0],c.n[1])*2+c.n[0]+c.n[1]+c.w;if(s>bs){bs=s;best=c;}}
+  return best&&bs>=4?{x:best.x/best.c,y:best.y/best.c,s:bs}:null;}
+function groundFight(){const n=[0,0];let x=0,y=0,c=0;for(const s of troops)if(s.state==='ground'&&s.fighting>0){n[s.team]++;x+=s.x;y+=s.y;c++;}return n[0]&&n[1]?{x:x/c,y:y/c,n:c}:null;}
+function newShot(){const C=CAM;C.step=((C.step==null?-1:C.step)+1)%4;
+  if(C.step===0){C.baseSide=1-(C.baseSide||0);return {kind:'geral',t:0,dur:rnd(7,9),x:WW/2,y:WH/2,z:ZFULL};}
+  if(C.step===1){const gf=groundFight();if(gf)return {kind:'chao',t:0,dur:6.5,x:gf.x,y:gf.y,z:1.12};
+    const h=hotspot();if(h)return {kind:'luta',t:0,dur:rnd(5.5,7),x:h.x,y:h.y,z:clamp(.8+h.s*.02,.85,1.1)};
+    const A=TEAMS[C.baseSide],B=TEAMS[1-C.baseSide];return {kind:'passeio',t:0,dur:rnd(8,9.5),z:.78,x:A.bx,y:A.by,path:[[A.bx,A.by+A.dir*350],[WW/2,WH/2],[B.bx,B.by+B.dir*350]]};}
+  const T=TEAMS[C.step===2?C.baseSide:1-C.baseSide];
+  return {kind:'base'+T.id,t:0,dur:5.5,x:T.bx,y:T.by+T.dir*200,z:G.dmgFx[T.id]>0?.95:.86,orb:true};}
+
+/* ============ PLACAR E CARD DE COMANDOS: aparecem de tempos em tempos e somem ============ */
+const HUDC={placarSeg:7,placarPausaSeg:23,cardSeg:6,cardPausaSeg:24};
+let hudT=0,hudK=1,hudPeekT=0,cardT=-3,cardK=0,cardIdx=0;
+function hudPeek(s){hudPeekT=Math.max(hudPeekT,s);}
+function hudSlide(){const dt=RDT;hudT+=dt;hudPeekT=Math.max(0,hudPeekT-dt);const per=HUDC.placarSeg+HUDC.placarPausaSeg;
+  const want=(hudT%per)<HUDC.placarSeg||hudPeekT>0||G.phase==='end'||PEACE();
+  hudK+=((want?1:0)-hudK)*Math.min(1,dt*5);if(hudK<.005)return 0;return 1-Math.pow(1-clamp(hudK,0,1),3);}
+const GUIDE=[{t:'✈️ COMO JOGAR',r:[['💬 1','🔴 Águias (norte)'],['💬 2','🔵 Falcões (sul)'],['✈️ entrou','já decola no seu caça'],['❤️ 67 curtidas','+1 nível (até Nv.10)'],['⭐ Nv.10','supercaça + 2 drones'],['🕊️ de 3 em 3 min','40 s de paz']]},
+  {t:'🎁 PRESENTES',r:[['🌹 Rosa / GG','conserta o avião'],['🎁 2–19 moedas','drones de escolta'],['🧴🌶️ 20–99','💣 bombardeiro'],['🚀 100–499','rajada de mísseis'],['☢️ 500+','míssil supremo'],['🔥 combo','multiplica o efeito']]}];
+function drawGuide(g){cardT+=RDT;const per=HUDC.cardSeg+HUDC.cardPausaSeg,k=Math.floor(Math.max(0,cardT)/per)%2;
+  const vis=cardT>=0&&(cardT%per)<HUDC.cardSeg&&!cards.length&&CAM.mode!=='chase'&&G.phase==='play';
+  cardK+=((vis?1:0)-cardK)*Math.min(1,RDT*6);if(vis)cardIdx=k;if(cardK<.01)return;const C=GUIDE[cardIdx];
+  const w=480,h=80+C.r.length*44,x=W-24-w+(1-cardK)*(w+40),y=660;
+  g.save();g.globalAlpha=Math.min(1,cardK*1.3);g.fillStyle='rgba(18,12,8,.84)';rr(g,x,y,w,h,22);g.fill();g.lineWidth=3;g.strokeStyle='#f2c230';g.stroke();
+  g.textAlign='center';g.font='900 30px system-ui';g.fillStyle='#f2c230';g.fillText(C.t,x+w/2,y+46);
+  C.r.forEach((r,i)=>{const yy=y+96+i*44;g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;g.beginPath();g.moveTo(x+16,yy-31);g.lineTo(x+w-16,yy-31);g.stroke();
+    g.textAlign='left';g.font='800 23px system-ui';g.fillStyle='#ffe9a8';g.fillText(r[0],x+18,yy);g.textAlign='right';g.font='700 22px system-ui';g.fillStyle='#fff';g.fillText(r[1],x+w-18,yy);});
+  g.restore();g.textAlign='center';}
+function drawPeaceBanner(g,t){if(!PEACE()||G.phase!=='play')return;if(big&&big.txt.indexOf('🕊️')===0)return;
+  const y=560,w=700;g.save();g.globalAlpha=.92;g.fillStyle='rgba(10,24,40,.82)';rr(g,W/2-w/2,y-58,w,116,28);g.fill();g.lineWidth=4;g.strokeStyle='#ffffff';g.globalAlpha=.6+.3*Math.sin(t*3);g.stroke();g.globalAlpha=1;
+  g.textAlign='center';g.font='900 46px system-ui';g.lineWidth=8;g.strokeStyle='rgba(0,0,0,.5)';const tx='🕊️ TEMPO DE PAZ — '+Math.ceil(G.peace)+'s';g.strokeText(tx,W/2,y+2);g.fillStyle='#fff';g.fillText(tx,W/2,y+2);
+  g.font='700 22px system-ui';g.fillStyle='#bfe6ff';g.fillText('Curtidas e presentes continuam evoluindo seu avião',W/2,y+40);
+  const k=G.peace/PAZ.duraSeg;g.fillStyle='rgba(255,255,255,.18)';rr(g,W/2-w/2+40,y+48,w-80,6,3);g.fill();g.fillStyle='#fff';rr(g,W/2-w/2+40,y+48,(w-80)*k,6,3);g.fill();g.restore();}
+
+/* ---------- desenho: transportes, paraquedistas e tiros em terra ---------- */
+function drawTransport(g,tr,t){const S=SPR.transport[tr.team];g.save();g.globalAlpha=clamp(tr.fade,0,1);const q=bill(g,tr.x,tr.y,tr.alt,tr.ang,S.sc);if(!q){g.restore();return;}
+  g.drawImage(S.img,-S.w/2,-S.h/2);
+  g.globalAlpha=clamp(tr.fade,0,1)*.55;g.fillStyle='rgba(25,25,25,.5)';for(const yy of [-102,-52,52,102]){g.beginPath();g.ellipse(54*2,yy*2,4*2,24*2,0,0,TAU);g.fill();}
+  g.strokeStyle='#151515';g.lineWidth=5;const a=t*55;for(const yy of [-102,-52,52,102]){g.beginPath();g.moveTo(54*2,yy*2+Math.sin(a+yy)*44);g.lineTo(54*2,yy*2-Math.sin(a+yy)*44);g.stroke();}
+  g.restore();}
+function drawTroop(g,s,t){if(s.state==='air'){drawChute(g,s,t);return;}const T=TEAMS[s.team];
+  const q=proj(s.x,s.y,0);if(!q||q[0]<-40||q[0]>W+40||q[1]<-40||q[1]>H+40)return;const k=q[2]*1.6;
+  g.save();g.translate(q[0],q[1]);g.scale(k,k*CAM.SQ);g.rotate(s.ang-CAM.R);if(s.state==='dead'){g.globalAlpha=Math.max(0,1-s.deadT/2.5);g.scale(1,1.3);}
+  g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(3,4,12,10,0,0,TAU);g.fill();
+  const lg=s.state==='ground'?Math.sin(s.walk)*5:0;g.fillStyle='#3d4a2a';g.fillRect(-7+lg,-7,9,5);g.fillRect(-7-lg,2,9,5);
+  g.fillStyle=T.c2;rr(g,-7,-9,13,18,5);g.fill();g.lineWidth=2;g.strokeStyle=OL;g.stroke();
+  g.fillStyle='#1d1d1d';g.fillRect(4,1,16,3.5);
+  g.fillStyle=T.c1;g.beginPath();g.arc(0,0,7,0,TAU);g.fill();g.stroke();
+  if(s.fighting>0&&s.state==='ground'&&Math.random()<.3){g.globalCompositeOperation='lighter';g.drawImage(SP.fire,18,-6,14,14);g.globalCompositeOperation='source-over';}
+  g.restore();}
+function drawGShots(g){if(!gshots.length)return;g.globalCompositeOperation='lighter';g.lineCap='round';
+  for(const s of gshots){const a=proj(s.x1,s.y1,6),b=proj(s.x2,s.y2,6);if(!a||!b)continue;g.globalAlpha=1-s.t/.09;g.strokeStyle=TEAMS[s.team].acc;g.lineWidth=3*a[2];g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';}
 
 /* ---------- avisos (HUD consome) ---------- */
 const cards=[],feed=[],pops=[];let big=null;
@@ -1068,23 +1289,23 @@ function stepCam(dt){CAM.trans=Math.max(0,CAM.trans-dt*2.4);CAM.hov+=dt;
     if(c.t>13)done=true;if(done)endChase();
     CAM.R=c.h+Math.PI/2;CAM.SQ=.5;return;}
   CAM.R=0;CAM.SQ=1;
-  // drone: segue o centro de interesse (densidade de aviões + explosões recentes)
-  const pts=[];
-  for(const p of planes)if(p.alive)pts.push([p.x,p.y,p.state==='down'?1.6:1]);
-  for(const b of bombers)pts.push([b.x,b.y,3]);for(const m of supremes)pts.push([m.x,m.y,4]);for(const c of chutes)pts.push([c.x,c.y,.6]);
-  for(const h of HOT){h.t+=dt;if(h.t<2.5)pts.push([h.x,h.y,h.w*2.2*(1-h.t/2.5)]);}
-  for(let i=HOT.length-1;i>=0;i--)if(HOT[i].t>2.5)HOT.splice(i,1);
-  for(const s of turrets)if(s.fl>0)pts.push([s.x,s.y,.25]);
-  let tx=WW/2,ty=WH/2,tz=W/WW;
-  if(pts.length){for(const a of pts){let n=0;for(const b of pts){if(Math.abs(a[0]-b[0])<520&&Math.abs(a[1]-b[1])<620)n++;}a[2]*=1+n*.6;}
-    let sw=0,sx=0,sy=0;for(const a of pts){sw+=a[2];sx+=a[0]*a[2];sy+=a[1]*a[2];}tx=sx/sw;ty=sy/sw;
-    let vy=0,vx=0;for(const a of pts){vx+=a[2]*(a[0]-tx)**2;vy+=a[2]*(a[1]-ty)**2;}const sdx=Math.sqrt(vx/sw),sdy=Math.sqrt(vy/sw);
-    tz=clamp(Math.min(W/(sdx*2.6+520),H/(sdy*2.6+760)),W/WW,1.2);}
-  else{const k=Math.sin(G.t*.07);ty=WH/2+k*900;tz=W/WW;}
-  // varredura contínua: a câmera sobe e desce pelo mapa e puxa para os eventos principais
-  {const sw=Math.sin(G.t*.16),k=pts.length?.45:1;ty=ty*(1-k)+(WH/2+sw*(WH/2-H/(2*Math.max(tz,.6))))*k;}
-  if(CAM.focus){CAM.focus.t-=dt;tx=CAM.focus.x;ty=CAM.focus.y;tz=CAM.focus.z;if(CAM.focus.t<=0)CAM.focus=null;}
-  CAM.x+=(tx-CAM.x)*Math.min(1,dt*1.1);CAM.y+=(ty-CAM.y)*Math.min(1,dt*1.1);CAM.z+=(tz-CAM.z)*Math.min(1,dt*.7);
+  // diretor de câmera: mapa inteiro → combate → uma base → a outra → mapa inteiro (ver newShot)
+  for(const h of HOT)h.t+=dt;for(let i=HOT.length-1;i>=0;i--)if(HOT[i].t>2.5)HOT.splice(i,1);
+  let tx=WW/2,ty=WH/2,tz=ZFULL,ks=1.1,kz=.75;
+  if(CAM.focus){CAM.focus.t-=dt;tx=CAM.focus.x;ty=CAM.focus.y;tz=CAM.focus.z;if(CAM.focus.t<=0)CAM.focus=null;CAM.kind='foco';}
+  else if(PEACE()||G.phase==='end'){CAM.ev=null;CAM.kind=PEACE()?'paz':'fim';tz=ZFULL*(1+.012*Math.sin(G.t*.35));}   // tempo de paz / fim de rodada: mapa inteiro
+  else if(CAM.ev){const e=CAM.ev;e.t+=dt;if(e.follow&&e.follow.alive!==false&&e.follow.state!=='down'){e.x=e.follow.x;e.y=e.follow.y;}
+    tx=e.x+Math.sin(G.t*.37)*25;ty=e.y+Math.cos(G.t*.29)*25;tz=e.z;ks=1.8;kz=1.1;CAM.kind='ev:'+e.tag;
+    if(e.t>=e.dur){CAM.ev=null;CAM.shot=null;CAM.step=-1;}}             // depois do close, volta para o mapa inteiro
+  else{let S=CAM.shot;if(!S||S.t>=S.dur)S=CAM.shot=newShot();S.t+=dt;const p=S.t/S.dur;
+    if(S.kind==='luta'&&(S.t%1.5)<dt){const h=hotspot();if(h){S.x=lerp(S.x,h.x,.6);S.y=lerp(S.y,h.y,.6);}}
+    if(S.kind==='chao'&&(S.t%1)<dt){const gf=groundFight();if(gf){S.x=lerp(S.x,gf.x,.6);S.y=lerp(S.y,gf.y,.6);}}
+    tx=S.x;ty=S.y;tz=S.z;
+    if(S.path){const q=p<.5?p*2:(p-.5)*2,a=S.path[p<.5?0:1],b=S.path[p<.5?1:2],e=q*q*(3-2*q);tx=lerp(a[0],b[0],e);ty=lerp(a[1],b[1],e);}
+    if(S.orb){tx+=Math.cos(S.t*.5)*60;ty+=Math.sin(S.t*.5)*50;}
+    if(S.kind==='geral')tz=ZFULL*(1+.015*Math.sin(G.t*.35));else{tx+=Math.sin(G.t*.37)*30;ty+=Math.cos(G.t*.29)*30;}   // drone: nunca fica parada
+    CAM.kind=S.kind;}
+  CAM.x+=(tx-CAM.x)*Math.min(1,dt*ks);CAM.y+=(ty-CAM.y)*Math.min(1,dt*ks);CAM.z+=(tz-CAM.z)*Math.min(1,dt*kz);
   const hw=W/(2*CAM.z),hh=H/(2*CAM.z);CAM.x=hw*2>=WW?WW/2:clamp(CAM.x,hw,WW-hw);CAM.y=clamp(CAM.y,hh-40,WH-hh+40);}
 // mundo -> tela  [x, y, escala] (null = atrás da câmera)
 function proj(x,y,alt){alt=alt||0;
@@ -1104,11 +1325,15 @@ function drawWorld(g,t,dt){
   drawClouds(g,true,dt);
   drawTrails(g);
   drawParts(g,dt,false);
+  for(const s of troops)if(s.state!=='air')drawTroop(g,s,t);
+  drawGShots(g);
   for(const c of chutes)drawChute(g,c,t);
+  for(const s of troops)if(s.state==='air')drawTroop(g,s,t);
   for(const b of bombs)drawBomb(g,b);
   for(const d of drones)drawDrone(g,d,t);
   for(const p of planes)if(p.alive&&!(CAM.mode==='chase'&&CAM.ch.ent===p))drawPlane(g,p,t);
   for(const b of bombers)if(!(CAM.mode==='chase'&&CAM.ch.ent===b))drawBomber(g,b,t);
+  for(const tr of transports)drawTransport(g,tr,t);
   for(const m of missiles)drawMissile(g,m,t);
   for(const m of supremes)if(!(CAM.mode==='chase'&&CAM.ch.ent===m))drawSupreme(g,m,t);
   drawShots(g,t);
@@ -1164,6 +1389,7 @@ function drawBaseProps(g,t){for(const T of TEAMS){// bandeira tremulando sobre o
     g.fillStyle='#fff';g.beginPath();g.arc(32*s,15*s+Math.sin(t*6-3)*2*s,6*s,0,TAU);g.fill();g.restore();}}
 function drawShadows(g){g.globalAlpha=.26;
   for(const p of planes){if(!p.alive)continue;const S=SPR['t'+p.tier][p.team];g.save();const q=bill(g,p.x+p.alt*.35,p.y+p.alt*.55,0,p.ang,S.sc);if(q){g.scale(1,1-Math.abs(p.roll)*.35);g.drawImage(S.sh,-S.w/2,-S.h/2);}g.restore();}
+  for(const tr of transports){const S=SPR.transport[tr.team];g.save();const q=bill(g,tr.x+tr.alt*.35,tr.y+tr.alt*.55,0,tr.ang,S.sc);if(q)g.drawImage(S.sh,-S.w/2,-S.h/2);g.restore();}
   for(const b of bombers){const S=SPR.bomber[b.team];g.save();const q=bill(g,b.x+b.alt*.35,b.y+b.alt*.55,0,b.ang,S.sc);if(q)g.drawImage(S.sh,-S.w/2,-S.h/2);g.restore();}
   for(const m of supremes){const S=SPR.supreme[m.team];g.save();const q=bill(g,m.x+m.alt*.35,m.y+m.alt*.55,0,m.ang,S.sc);if(q)g.drawImage(S.sh,-S.w/2,-S.h/2);g.restore();}
   g.globalAlpha=.16;for(const c of CLOUDS){if(!c.low)continue;const I=CLOUD_IMG[c.k],q=proj(c.x+c.alt*.35,c.y+c.alt*.55,0),w=I.w*c.s*q[2],h=I.h*c.s*q[2];g.drawImage(I.sh,q[0]-w/2,q[1]-h/2,w,h);}
@@ -1191,17 +1417,17 @@ function drawParts(g,dt,add){
   g.globalAlpha=1;g.globalCompositeOperation='source-over';}
 function drawRings(g,dt){for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.t+=dt;if(r.t>r.life){rings.splice(i,1);continue;}const q=proj(r.x,r.y,r.alt);if(!q)continue;const k=r.t/r.life,e=1-Math.pow(1-k,3);
     g.globalAlpha=1-k;g.strokeStyle=r.col;g.lineWidth=Math.max(1,r.w*(1-k)*q[2]);g.beginPath();g.ellipse(q[0],q[1],Math.max(1,r.r1*e*q[2]),Math.max(1,r.r1*e*q[2]*CAM.SQ),0,0,TAU);g.stroke();}g.globalAlpha=1;}
-const TAILX=[-86,-100,-96,-74],NOZ=[[0],[0],[-12,12],[-10,10]];
+const TAILX=[-86,-100,-96,-74,-60],NOZ=[[0],[0],[-12,12],[-10,10],[0]];
 function drawPlane(g,p,t){const S=SPR['t'+p.tier][p.team],T=TEAMS[p.team];g.save();const q=bill(g,p.x,p.y,p.alt,p.ang,S.sc);if(!q){g.restore();return;}
   const rk=1-Math.abs(p.roll)*.35;g.scale(1,rk);
   // pós-combustão / escape
-  if(p.tier>=1){g.globalCompositeOperation='lighter';const f=.8+Math.random()*.4+(p.boost>0?.7:0),tx=TAILX[p.tier]*2;
+  if(p.tier>=1&&p.tier<=3){g.globalCompositeOperation='lighter';const f=.8+Math.random()*.4+(p.boost>0?.7:0),tx=TAILX[p.tier]*2;
     for(const o of NOZ[p.tier]){const y=o*2;g.globalAlpha=.9;g.drawImage(SP.team[p.team],tx-120*f,y-30,130*f,60);g.drawImage(SP.fire,tx-70*f,y-17,72*f,34);}
     g.globalAlpha=1;g.globalCompositeOperation='source-over';}
   g.drawImage(S.img,-S.w/2,-S.h/2);
   if(p.hitT>0){g.globalCompositeOperation='lighter';g.globalAlpha=p.hitT*5;g.drawImage(S.img,-S.w/2,-S.h/2);g.globalAlpha=1;g.globalCompositeOperation='source-over';}
   // hélice girando
-  if(p.tier===0){g.globalAlpha=.55;g.fillStyle='rgba(30,30,30,.5)';g.beginPath();g.ellipse(72*2,0,5*2,46*2,0,0,TAU);g.fill();g.globalAlpha=.9;g.strokeStyle='#1a1a1a';g.lineWidth=6;const a=t*60;g.beginPath();g.moveTo(72*2,Math.sin(a)*44*2);g.lineTo(72*2,-Math.sin(a)*44*2);g.stroke();g.globalAlpha=1;}
+  if(p.tier===0||p.tier===4){const px=(p.tier===4?84:72)*2,pr=(p.tier===4?34:44)*2;g.globalAlpha=.55;g.fillStyle='rgba(30,30,30,.5)';g.beginPath();g.ellipse(px,0,5*2,pr+4,0,0,TAU);g.fill();g.globalAlpha=.9;g.strokeStyle='#1a1a1a';g.lineWidth=6;const a=t*60;g.beginPath();g.moveTo(px,Math.sin(a)*pr);g.lineTo(px,-Math.sin(a)*pr);g.stroke();g.globalAlpha=1;}
   if(p.mz>0){p.mz-=1/60;g.globalCompositeOperation='lighter';g.drawImage(SP.fire,TIER_LEN[p.tier]/S.sc*.5-10,-40,80,80);g.globalCompositeOperation='source-over';}
   g.restore();}
 function drawBomber(g,b,t){const S=SPR.bomber[b.team];g.save();g.globalAlpha=b.fade;const q=bill(g,b.x,b.y,b.alt,b.ang,S.sc);if(!q){g.restore();return;}
@@ -1260,7 +1486,7 @@ function labelBox(g,x,y,v,T,lvl,extra,scale){if(!v||v.sim||!v.name)return;const 
 function drawLabels(g,t){
   for(const p of planes){if(!p.alive||p.state==='down'||!p.v)continue;if(CAM.mode==='chase'&&CAM.ch.ent===p)continue;const q=proj(p.x,p.y,p.alt);if(!q)continue;if(CAM.mode==='chase'&&q[2]<.5)continue;
     if(q[0]<-100||q[0]>W+100||q[1]<-100||q[1]>H+100)continue;labelBox(g,q[0],q[1]-TIER_LEN[p.tier]*q[2]*.65-26,p.v,TEAMS[p.team],p.lvl,p.hp<p.max?p.hp/p.max:null,q[2]*1.15);}
-  for(const s of turrets){if(s.dead>0||!s.gunner)continue;const q=proj(s.x,s.y,0);if(!q||q[0]<-100||q[0]>W+100||q[1]<-100||q[1]>H+100)continue;if(CAM.mode==='chase'&&q[2]<.6)continue;const T=TEAMS[s.team];
+  for(const s of turrets){if(true)continue;/* baterias: defesa sem jogador e sem nome */const q=proj(s.x,s.y,0);if(!q||q[0]<-100||q[0]>W+100||q[1]<-100||q[1]>H+100)continue;if(CAM.mode==='chase'&&q[2]<.6)continue;const T=TEAMS[s.team];
     if(s.gunner.bot){g.font='700 '+Math.round(15*clamp(q[2],.8,1.2))+'px system-ui';g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText('🤖 artilheiro',q[0],q[1]-44*q[2]);g.fillStyle='rgba(255,255,255,.75)';g.fillText('🤖 artilheiro',q[0],q[1]-44*q[2]);}
     else labelBox(g,q[0],q[1]-52*q[2],s.gunner,T,s.gunner.lvl,s.hp<s.max?s.hp/s.max:null,q[2]*1.1);}
   for(const b of bombers){if(CAM.mode==='chase'&&CAM.ch.ent===b)continue;const q=proj(b.x,b.y,b.alt);if(!q||!b.lead)continue;labelBox(g,q[0],q[1]-120*q[2],b.v,TEAMS[b.team],b.v.lvl,b.hp/b.max,q[2]*1.2);}
@@ -1315,7 +1541,8 @@ function bar(g,x,y,w,h,k,c1,c2,right){g.fillStyle='rgba(0,0,0,.5)';rr(g,x,y,w,h,
   g.fillStyle='rgba(255,255,255,.25)';rr(g,right?x+w-gw+4:x+4,y+3,gw-8,h*.3,h*.15);g.fill();}
 let guideT=0;
 function drawHud(g,dt,t){g.textAlign='center';const y0=150;
-  // painel superior
+  // painel superior: aparece de tempos em tempos (7 s a cada 30 s) e desliza para fora
+  const HS=hudSlide();if(HS>0){g.save();g.translate(0,-(1-HS)*380);
   const pg=g.createLinearGradient(0,y0,0,y0+150);pg.addColorStop(0,'rgba(6,10,22,.72)');pg.addColorStop(1,'rgba(6,10,22,0)');g.fillStyle=pg;g.fillRect(0,y0-10,W,170);
   g.font='900 62px system-ui';g.lineWidth=8;g.strokeStyle='rgba(0,0,0,.55)';
   g.strokeText(G.score[0],W/2-70,y0+62);g.fillStyle=TEAMS[0].c1;g.fillText(G.score[0],W/2-70,y0+62);g.strokeText(G.score[1],W/2+70,y0+62);g.fillStyle=TEAMS[1].c1;g.fillText(G.score[1],W/2+70,y0+62);
@@ -1325,10 +1552,11 @@ function drawHud(g,dt,t){g.textAlign='center';const y0=150;
     bar(g,L?45:W-425,y0+34,380,30,G.hp[T.id]/G.max,L?T.c2:T.c1,L?T.c1:T.c2,L);
     if(G.dmgFx[T.id]>0){g.globalAlpha=G.dmgFx[T.id]*2.5;g.fillStyle='#fff';rr(g,L?45:W-425,y0+34,380,30,15);g.fill();g.globalAlpha=1;}
     g.font='800 19px system-ui';g.fillStyle='#fff';g.fillText((L?'BASE NORTE':'BASE SUL')+' · '+Math.ceil(G.hp[T.id]),cxT,y0+56);
-    let np=0,ng=0;for(const p of planes)if(p.alive&&p.team===T.id&&p.state!=='down')np++;for(const s of turrets)if(s.team===T.id&&s.gunner&&!s.gunner.bot)ng++;
-    g.font='700 20px system-ui';g.fillStyle='rgba(255,255,255,.88)';g.fillText('✈ '+np+'   🎯 '+ng+(T.queue&&T.queue.length?'   ⏳ '+T.queue.length:''),cxT,y0+92);
+    let np=0,nb=0,ns=0;for(const p of planes)if(p.alive&&p.team===T.id&&p.state!=='down'){if(p.teco)nb++;else np++;}for(const s of troops)if(s.team===T.id&&s.state!=='dead')ns++;
+    g.font='700 20px system-ui';g.fillStyle='rgba(255,255,255,.88)';g.fillText('✈ '+np+'   🛩 '+nb+'   🪂 '+ns,cxT,y0+92);
     const top=Object.values(VIEW).filter(v=>v.team===T.id&&(v.dmg||0)>0).sort((a,b)=>b.dmg-a.dmg).slice(0,3);
     top.forEach((v,i)=>{g.font='700 19px system-ui';g.fillStyle=i?'rgba(255,255,255,.78)':'#ffd23f';g.fillText(['🥇','🥈','🥉'][i]+' '+v.name+' Nv.'+v.lvl+' · '+Math.round(v.dmg),cxT,y0+120+i*25);});}
+  g.restore();g.globalAlpha=1;}
   // feed de abates (direita) e subidas de nível (esquerda)
   g.textAlign='right';const FX=W-104;for(let i=0;i<feed.length;i++){const f=feed[i];f.t+=dt;if(f.t>7){feed.splice(i,1);i--;continue;}const y=y0+250+i*34;g.globalAlpha=Math.min(1,(7-f.t)*2);
     g.font='800 20px system-ui';const s1=f.a+' ',s2=f.ic+'💥 ',s3=f.b;const w3=g.measureText(s3).width,w2=g.measureText(s2).width,w1=g.measureText(s1).width;
@@ -1349,7 +1577,8 @@ function drawHud(g,dt,t){g.textAlign='center';const y0=150;
       g.font='900 56px system-ui';g.lineWidth=10;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText(big.txt,0,0);g.fillStyle=big.col;g.fillText(big.txt,0,0);if(big.sub){g.font='800 30px system-ui';g.strokeText(big.sub,0,44);g.fillStyle='#fff';g.fillText(big.sub,0,44);}g.restore();g.globalAlpha=1;}}
   drawMinimap(g);
   // convite quando o céu está vazio
-  if(G.phase==='play'&&!planes.length&&!turrets.some(s=>s.gunner&&!s.gunner.bot)){g.globalAlpha=.75+.25*Math.sin(t*3);g.font='900 50px system-ui';g.lineWidth=10;g.strokeStyle='rgba(0,0,0,.6)';const tx='Comente 1 ou 2 para entrar!';g.strokeText(tx,W/2,H*.45);g.fillStyle='#fff';g.fillText(tx,W/2,H*.45);g.globalAlpha=1;}
+  drawPeaceBanner(g,t);
+  if(G.phase==='play'&&!PEACE()&&!planes.some(p=>p.alive&&!p.teco)&&(hudT%20)>8&&(hudT%20)<13){g.globalAlpha=.75+.25*Math.sin(t*3);g.font='900 50px system-ui';g.lineWidth=10;g.strokeStyle='rgba(0,0,0,.6)';const tx='Comente 1 ou 2 para entrar!';g.strokeText(tx,W/2,H*.45);g.fillStyle='#fff';g.fillText(tx,W/2,H*.45);g.globalAlpha=1;}
   // vitória
   if(G.phase==='end'){const w=G.winner,T=TEAMS[w],k=Math.min(1,G.phaseT*1.5);g.globalAlpha=k;g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,780,W,380);
     g.font='900 86px system-ui';g.lineWidth=12;g.strokeStyle='rgba(0,0,0,.6)';const tx=T.emo+' '+T.name;g.strokeText(tx,W/2,900);g.fillStyle=T.c1;g.fillText(tx,W/2,900);
@@ -1358,14 +1587,15 @@ function drawHud(g,dt,t){g.textAlign='center';const y0=150;
     g.font='700 24px system-ui';g.fillStyle='rgba(255,255,255,.8)';g.fillText('Nova batalha em '+Math.max(0,Math.ceil(9-G.phaseT))+' s',W/2,1135);g.globalAlpha=1;
     if(Math.random()<.5)confetti.push({x:rnd(0,W),y:-20,vx:rnd(-60,60),vy:rnd(200,380),r:rnd(0,TAU),vr:rnd(-8,8),c:pick([T.c1,T.acc,'#fff',T.c3])});}
   for(let i=confetti.length-1;i>=0;i--){const c=confetti[i];c.x+=c.vx*dt;c.y+=c.vy*dt;c.r+=c.vr*dt;if(c.y>H+20){confetti.splice(i,1);continue;}g.save();g.translate(c.x,c.y);g.rotate(c.r);g.fillStyle=c.c;g.fillRect(-6,-3,12,6);g.restore();}
-  // guia (gira a cada 4 s, acima do chat da live)
-  if(CAM.mode!=='chase'){guideT+=dt;const GU=['Comente 1 = 🔴 ÁGUIAS (norte)  ·  2 = 🔵 FALCÕES (sul)','🎯 Novatos começam na bateria antiaérea · Nv.5 = decola!','❤️ 67 curtidas = +1 nível (máx. Nv.10 · 1 nível a cada 25 s)','🌹 Rosa/GG = conserto · 🎁 2–19 = drones · 🧴🌶️ = mísseis','💣 100+ moedas = bombardeiro · ☢️ 500+ = míssil supremo'];
-    const gi=Math.floor(guideT/4)%GU.length,gk=guideT%4;g.globalAlpha=gk<.3?gk/.3:gk>3.7?(4-gk)/.3:1;g.fillStyle='rgba(8,12,30,.66)';rr(g,W/2-460,1520,920,64,32);g.fill();g.font='800 29px system-ui';g.fillStyle='#fff';g.fillText(GU[gi],W/2,1562);g.globalAlpha=1;}}
+  // card de comandos/presentes: aparece 6 s, some 24 s, alternando "Como jogar" e "Presentes" (igual à Guerra Moderna)
+  drawGuide(g);}
 const confetti=[];
 function drawMinimap(g){const x=W-86,y=380,w=64,h=w*WH/WW;g.save();g.globalAlpha=.85;g.fillStyle='rgba(8,12,30,.6)';rr(g,x-6,y-6,w+12,h+12,10);g.fill();g.drawImage(GC,x,y,w,h);g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.5)';g.strokeRect(x,y,w,h);
   const k=w/WW;for(const T of TEAMS){g.fillStyle=T.c1;g.fillRect(x+T.bx*k-6,y+T.by*k-4,12,8);}
   for(const p of planes){if(!p.alive)continue;g.fillStyle=TEAMS[p.team].c1;g.fillRect(x+p.x*k-1.5,y+p.y*k-1.5,3,3);}
   for(const b of bombers){g.fillStyle='#fff';g.fillRect(x+b.x*k-3,y+b.y*k-3,6,6);}
+  for(const tr of transports){g.fillStyle='#e8e8e8';g.fillRect(x+tr.x*k-2.5,y+tr.y*k-2.5,5,5);}
+  for(const s of troops){if(s.state==='dead')continue;g.fillStyle=TEAMS[s.team].c3;g.fillRect(x+s.x*k-1,y+s.y*k-1,2,2);}
   for(const m of supremes){g.fillStyle='#ffd23f';g.beginPath();g.arc(x+m.x*k,y+m.y*k,4,0,TAU);g.fill();}
   if(CAM.mode!=='chase'){const hw=W/(2*CAM.z),hh=H/(2*CAM.z);g.strokeStyle='#fff';g.lineWidth=1.5;g.strokeRect(x+(CAM.x-hw)*k,y+(CAM.y-hh)*k,hw*2*k,hh*2*k);}
   g.restore();}
@@ -1395,31 +1625,25 @@ function teamFromText(t){t=String(t).trim().toLowerCase().replace(/[!.?,\s]+$/,'
   if(['1','um','águias','aguias','aguia','águia','vermelho','red','norte','🔴'].includes(t))return 0;
   if(['2','dois','falcões','falcoes','falcao','falcão','azul','blue','sul','🔵'].includes(t))return 1;return null;}
 function join(u,team,sim){const v=viewer(u,team,sim);v.act=now_();if(sim)v.sim=true;
-  if(v.lvl>=XP.decolaNv){if(!v.plane)spawnPlane(v);}else seatPlayer(v);return v;}
+  if(!v.plane&&!(v.back&&now_()<v.back)){v.back=0;spawnPlane(v);}return v;}   // entra direto no próprio caça a jato (Nv.1)
 function onComment(u,txt,sim){if(!sim)lastReal=now_();const team=teamFromText(txt);const v0=VIEW[u.id];
   if(team==null){if(v0)v0.act=now_();return;}               // comentário comum não dá nível (igual aos outros jogos)
   const isNew=!v0||v0.team!==team;const v=join(u,team,sim);
   if(isNew&&!v.sim){const T=TEAMS[team];SFX.join(team);popup('🛡️ '+v.name+' entrou nas '+T.name,T.c1);
-    if(v.seat)ftext(v.seat.x,v.seat.y,40,v.name,T.c1,26,1.4);}}
-function onLike(u,n,sim){if(!sim)lastReal=now_();let v=VIEW[u.id];if(!v)v=join(u,smaller(),sim);v.act=now_();if(!v.plane&&!v.seat)join(u,v.team,sim);
+    if(v.plane){ftext(v.plane.x,v.plane.y,60,'🛫 '+v.name,T.c1,28,1.6);camEvent(v.plane.x,v.plane.y,2,'entra',v.plane,3.4,1.0);}}}
+function onLike(u,n,sim){if(!sim)lastReal=now_();let v=VIEW[u.id];if(!v)v=join(u,smaller(),sim);v.act=now_();if(!v.plane)join(u,v.team,sim);
   onLikeXP(v,n);
-  if(Math.random()<.35&&hearts.length<24){const T=TEAMS[v.team];const src=v.plane&&v.plane.alive?v.plane:v.seat||{x:T.bx,y:T.by,alt:0};hearts.push({x:src.x+rnd(-40,40),y:src.y+rnd(-40,40),alt:(src.alt||0)+20,t:0});}}
+  if(Math.random()<.35&&hearts.length<24){const T=TEAMS[v.team];const src=v.plane&&v.plane.alive?v.plane:{x:T.bx,y:T.by,alt:0};hearts.push({x:src.x+rnd(-40,40),y:src.y+rnd(-40,40),alt:(src.alt||0)+20,t:0});}}
 const hearts=[];
-function onGift(u,name,coins,count,sim){if(!sim)lastReal=now_();let v=VIEW[u.id];if(!v)v=join(u,smaller(),sim);v.act=now_();if(sim)v.sim=true;if(!v.plane&&!v.seat)join(u,v.team,sim);
+function onGift(u,name,coins,count,sim){if(!sim)lastReal=now_();let v=VIEW[u.id];if(!v)v=join(u,smaller(),sim);v.act=now_();if(sim)v.sim=true;if(!v.plane)join(u,v.team,sim);
   power(v,name||'presente',coins||1,Math.max(1,count||1));}
 function onFollow(u){const v=VIEW[u.id];popup('⭐ '+clean(u.name)+' seguiu!','#ffd23f');}
 const streak={};
 
 /* ============ SIMULADOR (só quando a live está parada) ============ */
 const BOTN=['Kauã','Duda','Léo','Bia','Thiago','Mari','Gabi','Davi','Lara','Enzo','Lívia','Rafa','Nina','Caio','Júlia','Theo','Malu','Pedro','Sofia','Bento','Iago','Luna','Heitor','Clara'];
-let simAcc=0;
-function simTick(dt){const on=$('oSim').checked&&now_()-lastReal>12000;if(!on||G.phase!=='play')return;simAcc+=dt;if(simAcc<(planes.filter(p=>p.alive).length<8?.15:.4))return;simAcc=0;
-  const r=Math.random(),n=ri(0,35),id='sim'+n,u={id,name:''};
-  const bal=G.hp[0]<G.hp[1]?0:1;
-  if(!VIEW[id]){const tm=Math.random()<.55?bal:1-bal;onComment(u,String(tm+1),true);const v=VIEW[id];
-    // veteranos simulados já chegam com nível de piloto para o céu não ficar vazio
-    if(v&&Math.random()<.85){const L=ri(5,9);while(v.lvl<L)levelUp(v,true);}}
-  else onLike(u,ri(4,16),true);}
+// (substituído: os bots agora são só teco-tecos — veja BOTS acima)
+function simTick(dt){}
 
 /* ============ TIKTOK — Euler Stream (mesma conexão do Duas Tribos / Ilhas do Céu) ============ */
 function setStatus(t){$('status').textContent=t;}
@@ -1535,10 +1759,10 @@ window.addEventListener('online',()=>{if(wsCfg&&(!ws||ws.readyState>1)){wsTry=0;
 
 
 /* ============ UI ============ */
-const CFG=LS.get('ba-cfg',{u:'',k:'',sim:true,snd:true,vol:75,hp:'9000',chase:true,q:'auto'});
+const CFG=LS.get('ba-cfg',{u:'',k:'',sim:true,snd:true,vol:75,hp:'9000',chase:true,q:'auto',peace:true});
 $('sU').value=$('oU').value=CFG.u||'';$('sK').value=$('oK').value=CFG.k||'';$('sSim').checked=$('oSim').checked=CFG.sim!==false;
-$('oSnd').checked=CFG.snd!==false;$('oVol').value=CFG.vol==null?75:CFG.vol;$('oHp').value=CFG.hp||'9000';$('oChase').checked=CFG.chase!==false;$('oQ').value=CFG.q||'auto';
-function saveCfg(){CFG.u=$('oU').value.trim().replace(/^@/,'');CFG.k=$('oK').value.trim();CFG.sim=$('oSim').checked;CFG.snd=$('oSnd').checked;CFG.vol=+$('oVol').value;CFG.hp=$('oHp').value;CFG.chase=$('oChase').checked;CFG.q=$('oQ').value;LS.set('ba-cfg',CFG);
+$('oSnd').checked=CFG.snd!==false;$('oVol').value=CFG.vol==null?75:CFG.vol;$('oHp').value=CFG.hp||'9000';$('oChase').checked=CFG.chase!==false;$('oPeace').checked=CFG.peace!==false;$('oQ').value=CFG.q||'auto';
+function saveCfg(){CFG.u=$('oU').value.trim().replace(/^@/,'');CFG.k=$('oK').value.trim();CFG.sim=$('oSim').checked;CFG.snd=$('oSnd').checked;CFG.vol=+$('oVol').value;CFG.hp=$('oHp').value;CFG.chase=$('oChase').checked;CFG.peace=$('oPeace').checked;CFG.q=$('oQ').value;LS.set('ba-cfg',CFG);
   QUAL=CFG.q;if(QUAL==='low')LOW=true;else if(QUAL==='high')LOW=false;SFX.setVolume(CFG.snd?CFG.vol/100:0);$('cMute').textContent=CFG.snd?'🔊':'🔇';}
 G.max=Number($('oHp').value)||9000;G.hp=[G.max,G.max];QUAL=CFG.q||'auto';if(QUAL==='low')LOW=true;
 let wake=null;function keepAwake(){try{if(navigator.wakeLock&&!wake&&!document.hidden)navigator.wakeLock.request('screen').then(l=>{wake=l;l.addEventListener('release',()=>{wake=null;});}).catch(()=>{});}catch(_){}}
@@ -1556,7 +1780,8 @@ $('cMute').onclick=()=>{$('oSnd').checked=!$('oSnd').checked;saveCfg();};
 $('oClose').onclick=()=>{saveCfg();$('cfg').hidden=true;};
 $('oConn').onclick=()=>{saveCfg();if(CFG.u&&CFG.k)connect(CFG.u,CFG.k);else toast('Preencha o @ e a chave');};
 $('oDisc').onclick=()=>disconnect();
-['oSim','oSnd','oHp','oChase','oQ'].forEach(id=>$(id).addEventListener('change',saveCfg));
+['oSim','oSnd','oHp','oChase','oPeace','oQ'].forEach(id=>$(id).addEventListener('change',saveCfg));
+$('oExit').onclick=()=>{if(!confirm('Sair do jogo?'))return;try{window.close();}catch(_){}setTimeout(()=>{location.replace('about:blank');},300);};
 $('oVol').addEventListener('input',saveCfg);
 $('oReset').onclick=()=>{if(confirm('Zerar o placar?')){G.score=[0,0];LS.set('ba-score',G.score);}};
 let tN=0;
@@ -1575,9 +1800,12 @@ function test(k){const fid=()=>'t'+(++tN%80);
   else if(k==='max'){let vs=Object.values(VIEW).filter(v=>v.lvl<10&&!v.sim);if(!vs.length){ev('chat',{user:usr(fid()),comment:String(ri(1,2))});vs=Object.values(VIEW).filter(v=>v.lvl<10);}const v=vs[0];if(v){while(v.lvl<10)levelUp(v);}}
   else if(k==='down'){const ps=planes.filter(p=>p.alive&&p.state!=='down');if(ps.length)shootDown(pick(ps),null);}
   else if(k==='ko'){const tm=G.hp[0]<G.hp[1]?0:1;hitBase(tm,G.hp[tm]+1,null,TEAMS[tm].bx,TEAMS[tm].by);}
+  else if(k==='para'){paraSide=1-paraSide;launchTransport(paraSide);}
+  else if(k==='bots'){spawnTeco(0);spawnTeco(1);}
+  else if(k==='peace'){if(PEACE())G.peace=.01;else startPeace();}
   else if(k==='close')$('tst').hidden=true;}
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>test(b.dataset.t)));
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const m={'1':'c1','2':'c2','l':'like','r':'g:Rose:1','d':'g:Finger Heart:5','p':'g:Perfume:20','b':'g:Corgi:299','s':'g:Money Gun:500','m':'max','k':'down'}[e.key.toLowerCase()];if(m)test(m);});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const m={'1':'c1','2':'c2','l':'like','r':'g:Rose:1','d':'g:Finger Heart:5','p':'g:Perfume:20','b':'g:Doughnut:30','x':'g:Corgi:299','s':'g:Money Gun:500','m':'max','k':'down','t':'para','z':'peace'}[e.key.toLowerCase()];if(m)test(m);});
 
 /* ============ LAÇO PRINCIPAL ============ */
 const GAME_K=.8; // ritmo geral do jogo (mais calmo para acompanhar na live)
@@ -1585,8 +1813,8 @@ let lastF=performance.now(),facc=0,fc=0,bad=0,good=0;
 function frame(nowT){requestAnimationFrame(frame);let rdt=Math.min(.05,(nowT-lastF)/1000);const gap=nowT-lastF;lastF=nowT;
   // modo leve automático abaixo de ~30 quadros/s
   if(QUAL==='auto'&&gap<250&&!document.hidden){facc+=gap;fc++;if(facc>=1000){const fps=fc*1000/facc;facc=0;fc=0;if(fps<32){if(++bad>=2&&!LOW)LOW=true;good=0;}else if(fps>52){if(++good>=8&&LOW)LOW=false;bad=0;}else{bad=0;good=0;}}}
-  G.slow=Math.max(0,G.slow-rdt);const target=G.slow>0?.45:1;G.timeK+=(target-G.timeK)*Math.min(1,rdt*5);const dt=rdt*G.timeK*GAME_K;G.t+=dt;
-  safe(()=>{stepRound(rdt);stepTurrets(dt);stepPlanes(dt);stepBullets(dt);stepDrones(dt);stepBombers(dt);stepSupremes(dt);stepChutes(dt);stepBaseFx(dt);simTick(rdt);respawnTick();stepCam(rdt*.85);},'passo');
+  G.slow=Math.max(0,G.slow-rdt);const target=G.slow>0?.45:1;G.timeK+=(target-G.timeK)*Math.min(1,rdt*5);const dt=rdt*G.timeK*GAME_K;G.t+=dt;RDT=rdt;
+  safe(()=>{stepRound(rdt);stepTurrets(dt);stepPlanes(dt);stepBullets(dt);stepDrones(dt);stepBombers(dt);stepSupremes(dt);stepChutes(dt);stepBaseFx(dt);stepPeace(rdt);botTick(rdt);balanceTick(rdt);paraTick(rdt);stepTransports(dt);stepTroops(dt);respawnTick();stepCam(rdt*.85);},'passo');
   safe(()=>SFX.update(rdt),'som');
   safe(()=>{drawFrame(dt,nowT/1000);drawHearts(dt);},'desenho');}
 function drawHearts(dt){const g=cx;for(let i=hearts.length-1;i>=0;i--){const h=hearts[i];h.t+=dt;if(h.t>1.4){hearts.splice(i,1);continue;}const q=proj(h.x,h.y,h.alt+h.t*90);if(!q)continue;g.globalAlpha=1-h.t/1.4;g.font=Math.round(30*clamp(q[2],.8,1.3))+'px sans-serif';g.textAlign='center';g.fillText('❤️',q[0]+Math.sin(h.t*6)*10,q[1]);}g.globalAlpha=1;}
