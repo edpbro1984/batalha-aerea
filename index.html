@@ -15,8 +15,14 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#070b14;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #cv{display:block;background:#0e1a2b}
-#bar{position:fixed;top:6px;right:6px;display:flex;gap:6px;z-index:20;opacity:.85;transition:opacity .2s}
-#cTest{background:#7a3cff!important;border-color:#c9a8ff!important}
+#bar{position:fixed;top:6px;right:6px;display:flex;gap:6px;z-index:20;opacity:.85;transition:opacity .4s}
+/* botões só aparecem depois de tocar na tela e somem em 4 s (igual ao Luna vs Bolt) */
+body.ui-idle #bar{opacity:0;pointer-events:none}
+body:not(.started) #bar{visibility:hidden}
+#cPeace.off{opacity:.38;filter:grayscale(1)}
+#bar #cPeace{width:34px;height:34px;margin-top:3px;font-size:15px;border-radius:10px}
+/* 🧪 só existe no modo "Só testar" */
+body:not(.testmode) .tonly{display:none!important}
 #tst{max-height:70vh;overflow:auto}
 #bar:hover,#bar:focus-within{opacity:1}
 #bar button{width:40px;height:40px;border-radius:11px;border:1px solid #ffffff30;background:#0d1a30cc;color:#fff;font-size:18px;cursor:pointer}
@@ -47,7 +53,7 @@ a.btn{text-decoration:none;text-align:center;display:block}
 </head>
 <body>
 <div id="wrap"><canvas id="cv" width="1080" height="1920"></canvas></div>
-<div id="bar"><button id="cMute" title="Som">🔊</button><button id="cTest" title="Teste">🧪</button><button id="cFull" title="Tela cheia">⛶</button><button id="cCfg" title="Ajustes">⚙️</button></div>
+<div id="bar"><button id="cPeace" title="Tempo de paz (liga/desliga)">🕊️</button><button id="cCfg" title="Ajustes">⚙️</button></div>
 <div id="status">Desconectado</div>
 <div id="toasts"></div>
 
@@ -60,7 +66,7 @@ a.btn{text-decoration:none;text-align:center;display:block}
     <label>Chave API do Euler Stream (opcional)</label>
     <input type="password" id="sK" placeholder="cole a chave aqui" autocomplete="off">
     <div class="chk"><input type="checkbox" id="sSim" checked><label for="sSim" style="margin:0">Bots teco-tecos (deixam o céu vivo quando não há jogadores)</label></div>
-    <div class="row"><button class="btn pri" id="sGo">▶ Decolar</button><button class="btn blu" id="sTest">🧪 Área de teste</button></div>
+    <div class="row"><button class="btn pri" id="sGo">▶ Decolar</button><button class="btn blu" id="sTest">▶ Só testar (sem live)</button></div>
     <ul class="gl">
       <li>✈️ Entrou = decola na hora com o seu caça a jato (nome e foto)</li>
       <li>❤️ Curtidas = XP → seu avião evolui até o nível 10</li>
@@ -70,12 +76,14 @@ a.btn{text-decoration:none;text-align:center;display:block}
       <li>🚀 100–499 moedas = rajada de mísseis · ☢️ 500+ = míssil supremo</li>
       <li>🕊️ A cada 3 min: 40 s de tempo de paz para evoluir</li>
     </ul>
-    <p class="note">A chave fica salva só neste aparelho. Sem @ e chave o jogo roda offline (use 🧪 Teste). Toque em qualquer lugar para liberar o som.</p>
+    <p class="note">A chave fica salva só neste aparelho. Sem @ e chave o jogo roda offline. Para simular eventos, use "Só testar". Toque em qualquer lugar para liberar o som.</p>
   </div>
 </div>
 
 <div class="pn" id="cfg" hidden>
-  <h3>🎮 Outros jogos</h3>
+  <div class="row" style="margin-top:0"><button class="btn" id="cMute">🔊 Som ligado</button><button class="btn" id="cFull">⛶ Tela cheia</button></div>
+  <div class="row tonly"><button class="btn blu" id="cTest">🧪 Painel de teste</button></div>
+  <h3 style="margin-top:14px">🎮 Outros jogos</h3>
   <div class="row" style="margin-top:0">
     <a class="btn" href="https://edpbro1984.github.io/guerra-moderna/">🪖 Moderna</a>
     <a class="btn" href="https://edpbro1984.github.io/ilhas-do-ceu/">☁️ Ilhas do Céu</a>
@@ -104,7 +112,7 @@ a.btn{text-decoration:none;text-align:center;display:block}
   <p class="note">Presentes: Rosa/GG (ou 1 moeda) = conserto + combustível · 2 a 19 moedas = drones de escolta · Perfume, Pimenta ou 20 a 99 moedas = bombardeiro (câmera do piloto) · 100 a 499 = rajada de mísseis · 500+ = míssil supremo. Combos multiplicam.</p>
 </div>
 
-<div class="pn" id="tst" hidden>
+<div class="pn tonly" id="tst" hidden>
   <h3>🧪 Teste (mesmo caminho dos eventos reais)</h3>
   <div class="g">
     <button class="btn" data-t="c1">Comentar "1"</button><button class="btn" data-t="c2">Comentar "2"</button>
@@ -1743,7 +1751,7 @@ function connect(u,k,auto){
   try{sock=new WebSocket('wss://ws.eulerstream.com?uniqueId='+encodeURIComponent(u)+'&apiKey='+encodeURIComponent(k)+'&features.rawMessages=false');}
   catch(err){console.error('WebSocket',err);retry('Falha ao abrir a conexão');return;}
   ws=sock;sock.binaryType='arraybuffer';
-  sock.onopen=()=>{if(ws!==sock)return;wsTry=0;setStatus('Ao vivo: @'+u);toast('📡 Conectado à LIVE @'+u);};
+  sock.onopen=()=>{if(ws!==sock)return;wsTry=0;setTestMode(false);setStatus('Ao vivo: @'+u);toast('📡 Conectado à LIVE @'+u);};
   sock.onmessage=async e=>{try{let s=e.data;try{if(typeof Blob!=='undefined'&&s instanceof Blob)s=await s.text();else if(s instanceof ArrayBuffer)s=new TextDecoder().decode(s);}catch(_){}
       onFrame(s);}catch(err){console.error('frame',err);}};
   function retry(msg){const d=wsDelay();wsTry++;setStatus(msg+' · reconectando em '+Math.round(d/1000)+' s...');
@@ -1763,18 +1771,25 @@ const CFG=LS.get('ba-cfg',{u:'',k:'',sim:true,snd:true,vol:75,hp:'9000',chase:tr
 $('sU').value=$('oU').value=CFG.u||'';$('sK').value=$('oK').value=CFG.k||'';$('sSim').checked=$('oSim').checked=CFG.sim!==false;
 $('oSnd').checked=CFG.snd!==false;$('oVol').value=CFG.vol==null?75:CFG.vol;$('oHp').value=CFG.hp||'9000';$('oChase').checked=CFG.chase!==false;$('oPeace').checked=CFG.peace!==false;$('oQ').value=CFG.q||'auto';
 function saveCfg(){CFG.u=$('oU').value.trim().replace(/^@/,'');CFG.k=$('oK').value.trim();CFG.sim=$('oSim').checked;CFG.snd=$('oSnd').checked;CFG.vol=+$('oVol').value;CFG.hp=$('oHp').value;CFG.chase=$('oChase').checked;CFG.peace=$('oPeace').checked;CFG.q=$('oQ').value;LS.set('ba-cfg',CFG);
-  QUAL=CFG.q;if(QUAL==='low')LOW=true;else if(QUAL==='high')LOW=false;SFX.setVolume(CFG.snd?CFG.vol/100:0);$('cMute').textContent=CFG.snd?'🔊':'🔇';}
+  QUAL=CFG.q;if(QUAL==='low')LOW=true;else if(QUAL==='high')LOW=false;SFX.setVolume(CFG.snd?CFG.vol/100:0);$('cMute').textContent=CFG.snd?'🔊 Som ligado':'🔇 Som desligado';$('cPeace').classList.toggle('off',!CFG.peace);$('cPeace').title='Tempo de paz: '+(CFG.peace?'ligado':'desligado');}
+$('cPeace').classList.toggle('off',CFG.peace===false);
 G.max=Number($('oHp').value)||9000;G.hp=[G.max,G.max];QUAL=CFG.q||'auto';if(QUAL==='low')LOW=true;
 let wake=null;function keepAwake(){try{if(navigator.wakeLock&&!wake&&!document.hidden)navigator.wakeLock.request('screen').then(l=>{wake=l;l.addEventListener('release',()=>{wake=null;});}).catch(()=>{});}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake();});
 function goFull(){try{const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)e.requestFullscreen().catch(()=>{});}catch(_){}}
+// modo teste (botão "Só testar"): só nele existem o painel 🧪 e os atalhos de teclado; na LIVE nada disso aparece
+let TESTMODE=false;function setTestMode(on){TESTMODE=!!on;document.body.classList.toggle('testmode',TESTMODE);if(!TESTMODE)$('tst').hidden=true;}
+// ⚙️ e 🕊️ ficam escondidos; aparecem ao tocar na tela e somem depois de 4 s (igual ao Luna vs Bolt)
+let idleT=0;function wakeUI(){document.body.classList.remove('ui-idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(document.body.classList.contains('started'))document.body.classList.add('ui-idle');},4000);}
+document.addEventListener('pointerdown',()=>wakeUI(),{passive:true});
 // o áudio só pode começar depois de um toque (regra dos navegadores)
 ['pointerdown','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,()=>{SFX.unlock();},{passive:true}));
-$('sGo').onclick=()=>{SFX.unlock();$('oU').value=$('sU').value;$('oK').value=$('sK').value;$('oSim').checked=$('sSim').checked;saveCfg();$('setup').hidden=true;goFull();keepAwake();
-  if(CFG.u&&CFG.k)connect(CFG.u,CFG.k);else setStatus('Offline · use 🧪 para testar');bigText('RODADA '+G.round+' — DECOLAR!','#fff','Comente 1 ou 2 para entrar');SFX.crowd(.5);};
-$('sTest').onclick=()=>{$('sSim').checked=false;$('sU').value='';$('sK').value='';$('sGo').onclick();$('tst').hidden=false;$('cfg').hidden=true;};
+$('sGo').onclick=()=>{SFX.unlock();document.body.classList.add('started');wakeUI();$('oU').value=$('sU').value;$('oK').value=$('sK').value;$('oSim').checked=$('sSim').checked;saveCfg();$('setup').hidden=true;goFull();keepAwake();
+  if(CFG.u&&CFG.k)connect(CFG.u,CFG.k);else setStatus(TESTMODE?'Modo teste · 🧪 em ⚙️':'Offline');bigText('RODADA '+G.round+' — DECOLAR!','#fff','Comente 1 ou 2 para entrar');SFX.crowd(.5);};
+$('sTest').onclick=()=>{setTestMode(true);$('sSim').checked=false;$('sU').value='';$('sK').value='';$('sGo').onclick();$('tst').hidden=false;$('cfg').hidden=true;};
 $('cCfg').onclick=()=>{$('cfg').hidden=!$('cfg').hidden;$('tst').hidden=true;};
-$('cTest').onclick=()=>{$('tst').hidden=!$('tst').hidden;$('cfg').hidden=true;};
+$('cTest').onclick=()=>{if(!TESTMODE)return;$('tst').hidden=!$('tst').hidden;$('cfg').hidden=true;};
+$('cPeace').onclick=()=>{$('oPeace').checked=!$('oPeace').checked;saveCfg();toast('🕊️ Tempo de paz '+($('oPeace').checked?'ligado':'desligado'));};
 $('cFull').onclick=()=>goFull();
 $('cMute').onclick=()=>{$('oSnd').checked=!$('oSnd').checked;saveCfg();};
 $('oClose').onclick=()=>{saveCfg();$('cfg').hidden=true;};
@@ -1785,7 +1800,7 @@ $('oExit').onclick=()=>{if(!confirm('Sair do jogo?'))return;try{window.close();}
 $('oVol').addEventListener('input',saveCfg);
 $('oReset').onclick=()=>{if(confirm('Zerar o placar?')){G.score=[0,0];LS.set('ba-score',G.score);}};
 let tN=0;
-function test(k){const fid=()=>'t'+(++tN%80);
+function test(k){if(!TESTMODE)return;const fid=()=>'t'+(++tN%80);
   const ev=(type,data)=>handleItem({type,data});   // mesmo caminho dos eventos reais
   const usr=id=>({userId:id,uniqueId:id,nickname:'Teste '+id.slice(1)});
   const anyT=()=>{const ks=Object.keys(VIEW).filter(x=>/^t\d+$/.test(x));return ks.length?pick(ks):fid();};
@@ -1805,7 +1820,7 @@ function test(k){const fid=()=>'t'+(++tN%80);
   else if(k==='peace'){if(PEACE())G.peace=.01;else startPeace();}
   else if(k==='close')$('tst').hidden=true;}
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>test(b.dataset.t)));
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const m={'1':'c1','2':'c2','l':'like','r':'g:Rose:1','d':'g:Finger Heart:5','p':'g:Perfume:20','b':'g:Doughnut:30','x':'g:Corgi:299','s':'g:Money Gun:500','m':'max','k':'down','t':'para','z':'peace'}[e.key.toLowerCase()];if(m)test(m);});
+addEventListener('keydown',e=>{if(!TESTMODE||e.target.tagName==='INPUT')return;const m={'1':'c1','2':'c2','l':'like','r':'g:Rose:1','d':'g:Finger Heart:5','p':'g:Perfume:20','b':'g:Doughnut:30','x':'g:Corgi:299','s':'g:Money Gun:500','m':'max','k':'down','t':'para','z':'peace'}[e.key.toLowerCase()];if(m)test(m);});
 
 /* ============ LAÇO PRINCIPAL ============ */
 const GAME_K=.8; // ritmo geral do jogo (mais calmo para acompanhar na live)

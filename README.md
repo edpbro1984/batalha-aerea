@@ -59,7 +59,7 @@ A cada ~12–16 s decola um avião de transporte, alternando um lado e o outro. 
 
 ### 🕊️ Tempo de paz
 
-A cada **3 minutos** de batalha começa um **tempo de paz de 40 s**: todos os aviões, drones e paraquedistas voltam para a própria base e ficam lá, sem combate e sem dano nas bases. Curtidas e presentes continuam contando e evoluindo os aviões. Na tela aparece "🕊️ TEMPO DE PAZ — 40s" com contagem regressiva e, no fim, "⚔️ BATALHA!". Ataques de presente feitos durante a paz (bombardeiro, rajada, míssil supremo) ficam guardados e saem assim que a batalha recomeça. Liga e desliga em ⚙️ → "Tempo de paz (a cada 3 min)".
+A cada **3 minutos** de batalha começa um **tempo de paz de 40 s**: todos os aviões, drones e paraquedistas voltam para a própria base e ficam lá, sem combate e sem dano nas bases. Curtidas e presentes continuam contando e evoluindo os aviões. Na tela aparece "🕊️ TEMPO DE PAZ — 40s" com contagem regressiva e, no fim, "⚔️ BATALHA!". Ataques de presente feitos durante a paz (bombardeiro, rajada, míssil supremo) ficam guardados e saem assim que a batalha recomeça. Liga e desliga no botão 🕊️ ao lado da ⚙️ (fica apagado quando está desligado) ou em ⚙️ → "Tempo de paz (a cada 3 min)"; os dois ficam sempre sincronizados.
 
 ## Espetáculo
 
@@ -71,16 +71,17 @@ A cada **3 minutos** de batalha começa um **tempo de paz de 40 s**: todos os av
 
 ## Sons (WebAudio, sem arquivos)
 
-Compressor e limitador no master, e reverb com resposta ao impulso gerada (ConvolverNode). Inclui motores em camadas por modelo de avião com **efeito Doppler**, metralhadora, canhão, flak, chiado de míssil, laser, zumbido do raio, explosões com sub-grave, ronco do bombardeiro, sirene + impacto do míssil supremo, paraquedas, torcida, alarme da base, fanfarra de vitória e vento na câmera do piloto. O som é liberado no primeiro toque. Use 🔊 para silenciar e ⚙️ para o volume.
+Compressor e limitador no master, e reverb com resposta ao impulso gerada (ConvolverNode). Inclui motores em camadas por modelo de avião com **efeito Doppler**, metralhadora, canhão, flak, chiado de míssil, laser, zumbido do raio, explosões com sub-grave, ronco do bombardeiro, sirene + impacto do míssil supremo, paraquedas, torcida, alarme da base, fanfarra de vitória e vento na câmera do piloto. O som é liberado no primeiro toque. Som ligado/desligado e volume ficam em ⚙️.
 
 ## Configuração
 
 1. Abra `index.html` (de preferência hospedado, por exemplo no GitHub Pages, para funcionar como app instalável).
 2. Na tela inicial, preencha o **@ do TikTok** e a **chave da API do Euler Stream** (conexão `wss://ws.eulerstream.com`, a mesma do Duas Tribos / Ilhas do Céu). A chave fica salva só no aparelho.
 3. Sem @ e chave, o jogo roda offline. Com os **bots teco-tecos** ligados, o céu nunca fica vazio: sem jogadores, só os bots voam, sempre equilibrados, com pequenas batalhas o tempo todo.
-4. **🧪 Teste**: simula comentários, curtidas, presentes, combo, Nv.10, abate, transporte com paraquedistas, teco-tecos, tempo de paz e destruição da base pelo mesmo caminho dos eventos reais.
-   Atalhos de teclado: `1` `2` (entrar), `L` (67 curtidas), `R` (rosa), `D` (drones), `P` (perfume → bombardeiro), `B` (bombardeiro, 30 moedas), `X` (rajada de mísseis, 299 moedas), `S` (míssil supremo), `M` (Nv.10), `K` (abater), `T` (transporte + paraquedistas), `Z` (tempo de paz liga/desliga).
-5. **⚙️ Ajustes**: LIVE, outros jogos, bots teco-tecos, sons e volume, câmera do piloto, tempo de paz (a cada 3 min), vida da base (5000 / 9000 / 16000 / 30000), qualidade gráfica (automática / máxima / leve), zerar placar e **🚪 Sair do jogo**. No modo automático, o modo leve liga sozinho se o aparelho cair abaixo de ~30 quadros por segundo. O botão ⛶ continua colocando em tela cheia.
+4. **▶ Só testar (sem live)**: abre o modo teste, o único em que existe o painel **🧪 Teste** (abre sozinho; para reabrir, ⚙️ → "🧪 Painel de teste"). No jogo conectado à LIVE (ou offline pelo ▶ Decolar) não aparece nenhum controle de teste, e conectar à LIVE sai do modo teste. O painel simula comentários, curtidas, presentes, combo, Nv.10, abate, transporte com paraquedistas, teco-tecos, tempo de paz e destruição da base pelo mesmo caminho dos eventos reais.
+   Atalhos de teclado (só no modo teste): `1` `2` (entrar), `L` (67 curtidas), `R` (rosa), `D` (drones), `P` (perfume → bombardeiro), `B` (bombardeiro, 30 moedas), `X` (rajada de mísseis, 299 moedas), `S` (míssil supremo), `M` (Nv.10), `K` (abater), `T` (transporte + paraquedistas), `Z` (tempo de paz liga/desliga).
+5. **Botões do canto (⚙️ e 🕊️)**: ficam escondidos durante a transmissão; toque na tela para eles aparecerem e eles somem sozinhos depois de 4 s (igual ao Luna vs Bolt). Só existem esses dois: ⚙️ Ajustes e 🕊️ tempo de paz liga/desliga.
+6. **⚙️ Ajustes**: 🔊 som ligado/desligado, ⛶ tela cheia, 🧪 painel de teste (só no modo teste), LIVE, outros jogos, bots teco-tecos, sons e volume, câmera do piloto, tempo de paz (a cada 3 min), vida da base (5000 / 9000 / 16000 / 30000), qualidade gráfica (automática / máxima / leve), zerar placar e **🚪 Sair do jogo**. No modo automático, o modo leve liga sozinho se o aparelho cair abaixo de ~30 quadros por segundo.
 
 ## Arquivos
 
