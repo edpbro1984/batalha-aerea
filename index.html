@@ -263,8 +263,9 @@ function engineMix(list,getSpd){const L=listener();let sum=0,best=null,bv=0;
   let vr=(dx*Math.cos(e.ang)+dy*Math.sin(e.ang))*sp/d;  // >0 afastando
   if(CAM.mode==='chase'&&CAM.ch&&CAM.ch.ent===e)vr=0;
   const fk=clamp(SOUND_C/(SOUND_C+vr),.7,1.45);return {sum,pan:best.s.p,fk,near:bv};}
-let windT=0;
+let windT=0;const CONT_SOUND=false; // motores/vento contínuos desligados a pedido
 function audioUpdate(dt){if(!AU.on||!AU.ctx)return;if(AU.ctx.state!=='running'){auResume();return;}
+  if(!CONT_SOUND){for(const k in AU.L)if(AU.L[k])drive(AU.L[k],0);return;} // sem som contínuo: só efeitos
   const byT=[[],[],[],[]];for(const p of planes)if(p.alive)byT[p.tier].push(p);
   const vol=[.16,.2,.22,.24];
   for(let k=0;k<4;k++){const m=engineMix(byT[k]);if(!m){drive(AU.L['t'+k],0);continue;}
